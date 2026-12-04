@@ -132,7 +132,9 @@ let reading_tests =
           equal (list string) [ "a"; "b" ]
             (List.map
                (fun p ->
-                 Glob.to_string (snd (List.hd (Config.Per_path.globs p))))
+                 match Config.Per_path.globs p with
+                 | (_, glob) :: _ -> Glob.to_string glob
+                 | [] -> fail "a per-path with no glob")
                (Config.per_paths t)));
       test "Per_path.matches consults every glob" (fun () ->
           let t = ok "(per-path (paths vendor/** gen/*.ml) (ignore all))" in

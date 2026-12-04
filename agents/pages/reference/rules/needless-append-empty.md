@@ -4,7 +4,9 @@ append or concatenation with the neutral element
 
 <!-- Written by docs/catalog.ts from `litany explain needless-append-empty`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | some findings | 1.0 |
 
 Appending the neutral element does nothing — except allocate.
 `[] @ l` is `l` itself (the stdlib's append returns its second argument

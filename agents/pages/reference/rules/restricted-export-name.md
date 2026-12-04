@@ -4,7 +4,9 @@ exported name breaking the configured naming policy
 
 <!-- Written by docs/catalog.ts from `litany explain restricted-export-name`; never edited by hand. -->
 
-**restriction · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [restriction](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 An exported name is API surface forever: a prime-suffixed `parse'`
 or a five-underscore `total_count_of_all_things` in an interface makes

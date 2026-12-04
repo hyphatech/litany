@@ -4,7 +4,9 @@ polymorphic comparison of a Set, Map, or Hashtbl value
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-polymorphic-compare-on-opaque`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `Set.Make` and `Map.Make` build balanced trees whose shape depends on
 insertion history, and `Hashtbl.t` is a mutable record of bucket arrays:

@@ -15,7 +15,7 @@ let rules () =
   let catalog = Cli_common.catalog in
   let name_w =
     List.fold_left
-      (fun w r -> max w (String.length (Litany.Rule.name r)))
+      (fun w r -> Int.max w (String.length (Litany.Rule.name r)))
       0 catalog
   in
   List.iter
@@ -42,33 +42,30 @@ let rules () =
          (fun r -> Litany.Rule.stability r = Litany.Rule.Stability.Nursery)
          catalog)
   in
-  (* The census names the tier's one distinguishing fact — outside [all],
-     cherry-picked — so a reader without the manual can see it from the
-     table alone. *)
+  (* Restriction rules are the one group [all] leaves out, so the line says
+     how they are turned on, for a reader without the manual. *)
   Printf.printf
-    "%d rules · %d on by default (stable correctness, suspicious, perf) · %d \
-     restriction (cherry-picked; outside all) · %d nursery\n"
-    n on restriction nursery;
+    "%d rules, %d on by default. %d are experimental. %d are restrictions, \
+     each turned on by name.\n"
+    n on nursery restriction;
   Cli_common.exit_ok
 
 let man =
   [
     `S Manpage.s_description;
     `P
-      "$(iname) lists the built-in catalog, one rule per line: name, group \
-       (correctness, suspicious, perf, style, pedantic, restriction), \
-       stability tier (stable or nursery), fix promise (never, sometimes, \
-       always), whether the rule is on by default, and its one-line summary. \
-       The table derives from the same declarations the engine runs, so it \
-       cannot drift.";
+      "$(iname) lists every rule, one per line: its name, its group \
+       (correctness, suspicious, perf, style, pedantic, restriction), whether \
+       it is stable or experimental (nursery), whether its findings have an \
+       automatic fix (never, sometimes, always), whether it is on by default, \
+       and what it finds.";
     `P
-      "Group is policy: correctness findings render as errors, everything else \
-       as warnings; stable correctness, suspicious, and perf rules are the \
-       default set. Nursery rules are off under every group and set until \
-       graduated — select them with $(b,--select nursery) or by exact name. \
-       Restriction rules are house policies over legitimate code — outside \
-       $(b,all), cherry-picked by exact name. $(b,litany explain) $(i,RULE) \
-       prints one rule's full story.";
+      "Correctness findings are errors and the rest are warnings. The stable \
+       correctness, suspicious and perf rules run by default. An experimental \
+       rule runs only under $(b,--select nursery) or its own name. Restriction \
+       rules forbid code that is valid in general, so $(b,all) leaves them out \
+       and each is turned on by name. $(b,litany explain) $(i,RULE) prints one \
+       rule's documentation.";
   ]
 
 let cmd =

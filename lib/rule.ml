@@ -338,7 +338,7 @@ let select ~catalog ~select ~ignore =
     let tier tokens r =
       List.fold_left
         (fun best tok ->
-          if mentions tok r then max best (specificity tok) else best)
+          if mentions tok r then Int.max best (specificity tok) else best)
         (-1) tokens
     in
     let chosen = List.filter (fun r -> tier sel r > tier ign r) catalog in

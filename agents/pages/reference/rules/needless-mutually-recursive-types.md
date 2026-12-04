@@ -4,7 +4,9 @@ and-chained type that is not mutually recursive with its group
 
 <!-- Written by docs/catalog.ts from `litany explain needless-mutually-recursive-types`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 An `and`-chained type group asserts to the reader that its members
 are mutually recursive. A member that participates in no reference

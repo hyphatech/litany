@@ -4,7 +4,9 @@ a warning attribute disables every warning
 
 <!-- Written by docs/catalog.ts from `litany explain disable-all-warnings`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `[@@@warning "-a"]` (and its spellings `"-A"` and `"a"`) clears
 warning set `a` — OCaml's complete warning set — hiding every problem the

@@ -18,7 +18,7 @@ let length s = s.stop - s.start
 let is_empty s = s.start = s.stop
 let contains s i = s.start <= i && i < s.stop
 let includes s sub = s.start <= sub.start && sub.stop <= s.stop
-let overlaps s s' = max s.start s'.start < min s.stop s'.stop
+let overlaps s s' = Int.max s.start s'.start < Int.min s.stop s'.stop
 
 let of_location (loc : Location.t) =
   let start = loc.loc_start.pos_cnum and stop = loc.loc_end.pos_cnum in

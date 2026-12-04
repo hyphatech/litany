@@ -4,7 +4,9 @@ an open of a module that is not made to be opened
 
 <!-- Written by docs/catalog.ts from `litany explain open-of-ordinary-module`; never edited by hand. -->
 
-**restriction · warning · nursery · since 1.1 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [restriction](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | none | 1.1 |
 
 An `open` of an ordinary module makes every name of the file a
 question -- where did it come from? -- and a name the module gains later

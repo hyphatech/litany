@@ -23,9 +23,9 @@ On GitHub Actions findings become workflow annotations with no flag.
 
 | `--format` | Output |
 | --- | --- |
-| `text` | the page a terminal shows; the default |
+| `text` | the page a terminal shows, the default |
 | `json` | one finding per line, then a summary line |
-| `github` | workflow annotations; the default under `GITHUB_ACTIONS` |
+| `github` | workflow annotations, the default under `GITHUB_ACTIONS` |
 
 ```console
 $ litany check --format json

@@ -44,7 +44,7 @@ let v ?(applicability = Unsafe) ~title edits =
           "Fix.v: conflicting edits (overlapping, or an insertion inside a \
            replaced range)";
       if not (Span.is_empty e.span) then
-        max_stop := max !max_stop (Span.stop e.span))
+        max_stop := Int.max !max_stop (Span.stop e.span))
     edits;
   { title; applicability; edits }
 

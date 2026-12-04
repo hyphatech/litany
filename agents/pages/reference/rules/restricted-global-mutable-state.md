@@ -4,7 +4,9 @@ toplevel mutable state in library code
 
 <!-- Written by docs/catalog.ts from `litany explain restricted-global-mutable-state`; never edited by hand. -->
 
-**restriction · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [restriction](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 A `ref`, `Hashtbl.t`, or mutable-record value bound at a library's
 toplevel lives for the whole process: every consumer shares it, tests

@@ -4,7 +4,9 @@ bit-exact equality on floats
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-general-float-equality`; never edited by hand. -->
 
-**pedantic · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [pedantic](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 `=` and `<>` on floats ask for bit-exact equality of values that
 arithmetic rarely reproduces bit-exactly: `0.1 +. 0.2 <> 0.3`.

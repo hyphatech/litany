@@ -91,7 +91,7 @@ let dune_tests =
           let r = dune_roster dir in
           let alias = entry_for r "_build/default/lib/inv__.ml-gen" in
           equal (option string) (Some "inv") (Roster.Entry.library alias);
-          ignore (entry_for r "lib/inv.ml"));
+          ignore (entry_for r "lib/inv.ml" : Roster.Entry.t));
       test "a private library reads Private; an unfound stanza stays Unknown"
         (fun () ->
           let dir, write = craft () in
@@ -145,9 +145,9 @@ let dune_tests =
             "";
           write "_build/default/bin/.main.eobjs/byte/dune__exe.cmt" "";
           let r = dune_roster dir in
-          equal int 1 (List.length (Roster.entries r));
-          equal string "lib/store.ml"
-            (Roster.Entry.source (List.hd (Roster.entries r))));
+          match Roster.entries r with
+          | [ entry ] -> equal string "lib/store.ml" (Roster.Entry.source entry)
+          | entries -> failf "expected one entry, got %d" (List.length entries));
       test "same-leaf qualified units cannot steal each other's sources"
         (fun () ->
           (* [inv__Fs__Types] and [inv__Other__Types] both look up
@@ -163,7 +163,7 @@ let dune_tests =
           write "_build/default/lib/.inv.objs/byte/inv__Fs__Types.cmt" "";
           write "_build/default/lib/.inv.objs/byte/inv__Other__Types.cmt" "";
           let r = dune_roster dir in
-          ignore (entry_for r "lib/fs/types.ml");
+          ignore (entry_for r "lib/fs/types.ml" : Roster.Entry.t);
           let sources = List.map Roster.Entry.source (Roster.entries r) in
           equal int ~msg:"no duplicate pairing" 1
             (List.length (List.filter (String.equal "lib/fs/types.ml") sources)));
@@ -180,7 +180,7 @@ let dune_tests =
           write "other/read_file.ml" "";
           write "_build/default/lib/.inv.objs/byte/inv__Fs__Read_file.cmt" "";
           let r = dune_roster dir in
-          ignore (entry_for r "lib/fs/read_file.ml"));
+          ignore (entry_for r "lib/fs/read_file.ml" : Roster.Entry.t));
       test "a built pp source rides its entry" (fun () ->
           let dir, write = craft () in
           write "lib/dune" "(library (name inv))\n";

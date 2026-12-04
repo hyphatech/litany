@@ -4,7 +4,9 @@ fun-then-match over an otherwise unused final parameter
 
 <!-- Written by docs/catalog.ts from `litany explain needless-fun-match`; never edited by hand. -->
 
-**style · warning · nursery · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | none | 1.0 |
 
 `fun x -> match x with …` where `x` is used only as the scrutinee is
 `function` with an extra name: the binding adds nothing a reader can

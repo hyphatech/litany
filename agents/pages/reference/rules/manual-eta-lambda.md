@@ -4,7 +4,9 @@ anonymous function that only forwards its parameters
 
 <!-- Written by docs/catalog.ts from `litany explain manual-eta-lambda`; never edited by hand. -->
 
-**style · warning · nursery · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | some findings | 1.0 |
 
 An anonymous function whose body only forwards its parameters, in
 order, to a single identifier is that identifier wrapped in a closure:

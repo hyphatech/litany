@@ -4,7 +4,9 @@ if with one boolean-literal branch spells an operator longhand
 
 <!-- Written by docs/catalog.ts from `litany explain manual-boolean-operator`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | some findings | 1.0 |
 
 An `if` with exactly one boolean-literal branch spells a boolean
 operator in longhand: `if c then true else e` is `c || e`, `then false

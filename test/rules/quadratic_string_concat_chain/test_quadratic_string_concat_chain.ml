@@ -20,15 +20,16 @@ let config_src n =
    text, positions included. *)
 let options_of src =
   match Litany.Config_file.parse src with
-  | Ok c ->
-      Litany.Config_file.Rule_options.options
-        (List.hd (Litany.Config_file.rules c))
-  | Error e -> failwith (Litany.Config_file.Error.to_string e)
+  | Ok c -> (
+      match Litany.Config_file.rules c with
+      | r :: _ -> Litany.Config_file.Rule_options.options r
+      | [] -> fail "the config has no (rule ...) form")
+  | Error e -> fail (Litany.Config_file.Error.to_string e)
 
 let configured n =
   match Litany.Rule.configure rule (options_of (config_src n)) with
   | Ok r -> r
-  | Error e -> failwith e.Litany.Rule.Options.message
+  | Error e -> fail e.Litany.Rule.Options.message
 
 let () =
   exit

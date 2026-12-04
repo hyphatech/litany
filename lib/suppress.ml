@@ -23,8 +23,8 @@ module Directive = struct
 
   let deletion ~source d =
     let len = String.length source in
-    let start = min (Span.start d.span) len
-    and stop = min (Span.stop d.span) len in
+    let start = Int.min (Span.start d.span) len
+    and stop = Int.min (Span.stop d.span) len in
     let rec back i =
       if i > 0 && horizontal source.[i - 1] then back (i - 1) else i
     in
@@ -334,7 +334,7 @@ let of_structure ~source_length tree =
                     mark c sp;
                     let scope =
                       Span.v ~start:(Span.start sp)
-                        ~stop:(max c.source_length (Span.start sp))
+                        ~stop:(Int.max c.source_length (Span.start sp))
                     in
                     record c attr ~scope
                 end

@@ -23,12 +23,12 @@ on findings, 2 on a refusal and 3 on an internal error.
 | `--fix`, `--unsafe` | [apply safe fixes](/litany/guide/fixing/), and unsafe ones too |
 | `--format=FMT` | [`text`, `json` or `github`](/litany/guide/ci/#output-formats) |
 | `--root=DIR` | run against the workspace at `DIR` |
-| `--no-build` | don't build first; stale artifacts are skips |
+| `--no-build` | don't build first, and skip stale artifacts |
 | `--list-units` | list the units that would be linted and those skipped, and run no rule |
 | `--explain-withheld` | say which skip blocked which [project rule](/litany/guide/selecting-rules/#project-rules) |
 | `--units=FILE` | take the units from [a unit file](/litany/guide/build-integration/#unit-files) |
 | `--cmt-root=DIR` | [walk a directory of artifacts](/litany/guide/build-integration/#a-directory-of-artifacts) |
-| `--trust-build` | with a build litany didn't run, lint preprocessed units instead of skipping them; a stale one is still skipped |
+| `--trust-build` | with a build litany didn't run, lint preprocessed units instead of skipping them, but still skip a stale one |
 | `-j N`, `--jobs=N` | [use `N` worker processes](/litany/guide/build-integration/#workers) |
 | `--cache-dir=DIR`, `--no-cache`, `--cache-stats` | [control the cache](/litany/guide/build-integration/#the-cache) |
 | `--no-progress` | don't draw the progress line, which only a terminal gets |
@@ -37,7 +37,7 @@ on findings, 2 on a refusal and 3 on an internal error.
 
 | Option | What it does |
 |---|---|
-| `--dump` | print the file readably; the default |
+| `--dump` | print the file readably, the default |
 | `--save=FILE` | write it to `FILE` |
 | `--root=DIR`, `--no-build`, `--cmt-root=DIR` | as for `litany check` |
 
@@ -54,7 +54,7 @@ on findings, 2 on a refusal and 3 on an internal error.
 | `LITANY_CACHE_DIR`, `XDG_CACHE_HOME` | [where the cache is](/litany/guide/build-integration/#the-cache) |
 | `LITANY_NO_PROGRESS` | as `--no-progress` |
 | `GITHUB_ACTIONS` | makes `github` the default format |
-| `NO_COLOR`, `OCAML_COLOR` | `NO_COLOR` turns colour off; `OCAML_COLOR` is `always` or `never` |
+| `NO_COLOR`, `OCAML_COLOR` | `NO_COLOR` turns colour off, and `OCAML_COLOR` is `always` or `never` |
 
 ## Libraries
 

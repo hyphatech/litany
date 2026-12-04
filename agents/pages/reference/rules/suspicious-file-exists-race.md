@@ -4,7 +4,9 @@ exists check guarding a filesystem operation on the same path
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-file-exists-race`; never edited by hand. -->
 
-**restriction · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [restriction](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 `if Sys.file_exists p then <operate on p>` is two non-atomic steps:
 the world can change between them — a concurrent test run, an `at_exit`

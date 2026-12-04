@@ -4,7 +4,9 @@ duration computed from wall-clock reads
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-wall-clock-elapsed`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `Unix.gettimeofday` and `Unix.time` read the wall clock: NTP steps,
 manual clock changes, and suspend/resume make it jump both ways.

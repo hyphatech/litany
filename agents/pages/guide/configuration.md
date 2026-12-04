@@ -30,17 +30,8 @@ this file.
 
 ## Selection
 
-`select`, `extend`, `ignore` and the flags `--select` and `--ignore` take:
-
-- a rule's name;
-- a group: `correctness`, `suspicious`, `perf`, `style`, `pedantic`,
-  `restriction`, meaning its stable rules;
-- `nursery`, `default` or `all`
-  ([what they run](selecting-rules.md#stability)).
-
-An exact name outranks a group, which outranks `all` and `default`; at equal
-rank `ignore` wins. So `(select perf) (ignore needless-list-length)` runs the
-other `perf` rules. A flag replaces the file's list for that run.
+`select`, `extend` and `ignore` choose the rules that run, as
+[Selecting rules](selecting-rules.md) explains.
 
 To keep a `restriction` rule out of tests, adopt it and ring them off:
 
@@ -63,7 +54,7 @@ Four rules take options, each documented on its own page:
 | [`restricted-export-name`](../reference/rules/restricted-export-name.md) | `(forbid-suffix <s>)`, `(max-underscores <n>)` | reports nothing |
 | [`wildcard-over-owned-variant`](../reference/rules/wildcard-over-owned-variant.md) | `(owned <library> ...)` | the unit's own library alone |
 
-Options configure a rule; they never enable it, so select it as well. litany
+Options configure a rule but never enable it, so select it as well. litany
 warns about both mistakes, and the run goes on:
 
 ```text

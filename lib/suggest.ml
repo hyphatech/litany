@@ -13,7 +13,9 @@ let levenshtein a b =
     row.(0) <- i;
     for j = 1 to lb do
       let cost = if a.[i - 1] = b.[j - 1] then 0 else 1 in
-      let v = min (min (row.(j) + 1) (row.(j - 1) + 1)) (!diag + cost) in
+      let v =
+        Int.min (Int.min (row.(j) + 1) (row.(j - 1) + 1)) (!diag + cost)
+      in
       diag := row.(j);
       row.(j) <- v
     done

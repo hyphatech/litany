@@ -4,7 +4,9 @@ wildcard exception handler swallows every exception
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-catch-all-handler`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `try … with _ -> …` handles every exception — `Out_of_memory`,
 `Stack_overflow`, `Assert_failure`, and the one the author never

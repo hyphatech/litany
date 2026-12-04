@@ -4,7 +4,9 @@ constructor that shadows a standard constructor
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-ambiguous-constructors`; never edited by hand. -->
 
-**suspicious · warning · nursery · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | none | 1.0 |
 
 A variant that declares a constructor named `Some`, `None`, `Ok`,
 `Error`, `::`, or `[]` shadows a predefined or stdlib constructor for

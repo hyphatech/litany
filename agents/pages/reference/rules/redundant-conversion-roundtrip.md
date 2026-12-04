@@ -4,7 +4,9 @@ conversion immediately undone by its inverse
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-conversion-roundtrip`; never edited by hand. -->
 
-**perf · warning · stable · since 1.0 · fix: sometimes · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [perf](../../guide/selecting-rules.md#groups) | on | stable | some findings | 1.0 |
 
 Converting a value out of its type and immediately back does
 allocation and parsing work to end where it started:

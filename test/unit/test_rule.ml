@@ -18,7 +18,7 @@ let meta_tests =
     [
       test "kebab-case names are accepted" (fun () ->
           List.iter
-            (fun name -> ignore (meta ~name ()))
+            (fun name -> ignore (meta ~name () : Rule.meta))
             [ "a"; "needless-list-length"; "utf8-in-2024"; "x0" ]);
       test "non-kebab-case names are refused" (fun () ->
           List.iter
@@ -35,7 +35,7 @@ let meta_tests =
               "dotted.name";
             ]);
       test "aliases obey the same grammar" (fun () ->
-          ignore (meta ~renamed_from:[ "old-name" ] ());
+          ignore (meta ~renamed_from:[ "old-name" ] () : Rule.meta);
           raises_match invalid (fun () -> meta ~renamed_from:[ "Bad" ] ()));
       test "an empty summary is refused" (fun () ->
           raises_match invalid (fun () -> meta ~summary:"" ()));

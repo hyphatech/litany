@@ -4,7 +4,9 @@ record rebuilt field by field from one base
 
 <!-- Written by docs/catalog.ts from `litany explain manual-record-update`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 A record expression that copies two or more fields verbatim from one
 base record is `{ base with ... }` written longhand: more text, and the

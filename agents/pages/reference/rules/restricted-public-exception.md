@@ -4,7 +4,9 @@ exception declared in a public library interface
 
 <!-- Written by docs/catalog.ts from `litany explain restricted-public-exception`; never edited by hand. -->
 
-**restriction · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [restriction](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 An exception in a public interface is an untyped failure path every
 consumer inherits: the type checker tracks no `exception` the way it

@@ -4,7 +4,9 @@ two-case match that unwraps, transforms, and rewraps an option
 
 <!-- Written by docs/catalog.ts from `litany explain manual-option-map`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | some findings | 1.0 |
 
 `match o with Some x -> Some E | None -> None` is `Option.map
 (fun x -> E) o` written longhand: both forms evaluate the scrutinee once

@@ -4,7 +4,9 @@ if whose both branches are boolean literals restates the condition
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-if-bool`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | some findings | 1.0 |
 
 An `if` whose branches are the two boolean literals restates its own
 condition: `if c then true else false` is `c`, and `then false else

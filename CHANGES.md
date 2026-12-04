@@ -1,3 +1,14 @@
+## Unreleased
+
+- `litany explain` says a rule's state in sentences: whether it is on by
+  default and how to turn it on, whether it is experimental, whether its
+  findings have an automatic fix, and the version that added it. Its old line
+  was `group · severity · stability · since · fix · default`.
+- `litany rules` ends with a plain count of the rules, those on by default,
+  the experimental ones and the restrictions.
+- The documentation site's Selecting rules page starts with how to turn rules
+  on and off.
+
 ## 1.4.0 (2026-11-23)
 
 - An `.mlx` unit is parsed as mlx parsed it, from the AST its preprocessor

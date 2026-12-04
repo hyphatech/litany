@@ -55,10 +55,12 @@ mutate: ## list the mutants no test kills
 	$(TEST_ENV) WINDTRAP_MUTATE=1 $(OPAM) dune build @test/runtest --force --instrument-with ppx_windtrap.mutate || true
 	$(OPAM) windtrap mutants || true
 
-# Release is the profile opam installs with.
-lint: ## check formatting and the release build
+# Release is the profile opam installs with. litany, as this tree builds it,
+# holds the code to Hypha's rules, as the litany file selects them.
+lint: ## check formatting, the release build and Hypha's rules
 	$(OPAM) dune build @fmt @all @install
 	$(OPAM) dune build --profile release @install
+	$(OPAM) dune exec -- litany check
 
 fmt: ## format the code
 	$(OPAM) dune fmt
@@ -72,8 +74,11 @@ docs/node_modules: docs/package.json docs/bun.lock
 # an .mli: the litany library is not installed, so it is @doc-private's, in a
 # folder named with a hash, renamed here to the library's name. The rule
 # catalog is written from the binary just built, so it says what the rules
-# do; and then the site, whose pages import each example with ?raw.
+# do; and then the site, whose pages import each example with ?raw. The
+# hashed folders are removed first: dune leaves one whose hash has changed,
+# and the copy would take it too.
 docs: docs/node_modules ## build the documentation site
+	rm -rf _build/default/_doc/_html/litany@*
 	$(OPAM) dune build @install @lib/doc-private
 	rm -rf docs/public/reference
 	mkdir -p docs/public/reference/litany

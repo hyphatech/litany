@@ -4,7 +4,9 @@ format literal hand-quotes %s where %S quotes and escapes
 
 <!-- Written by docs/catalog.ts from `litany explain manual-format-quoting`; never edited by hand. -->
 
-**pedantic · warning · nursery · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [pedantic](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | some findings | 1.0 |
 
 A format string that hand-writes quotes around `%s` — `"name=\"%s\""`
 — re-implements `%S` minus its escaping: `%S` prints the argument quoted

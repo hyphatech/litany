@@ -18,7 +18,7 @@ let fixes () =
     (fun (_, f) ->
       match Litany.Finding.fix f with
       | Some fix -> fix
-      | None -> failwith "finding without a fix")
+      | None -> fail "finding without a fix")
     (Litany.Engine.Report.findings (Support.report rule ~source ~cmt))
 
 let () =

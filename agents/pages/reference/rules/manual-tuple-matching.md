@@ -4,7 +4,9 @@ single irrefutable tuple case that could be a let binding
 
 <!-- Written by docs/catalog.ts from `litany explain manual-tuple-matching`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | some findings | 1.0 |
 
 A `match` with exactly one case whose pattern is an irrefutable tuple
 does no branching: a single guard-less irrefutable case evaluates the

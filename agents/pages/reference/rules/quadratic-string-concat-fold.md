@@ -4,7 +4,9 @@ string concatenation folded through (^)
 
 <!-- Written by docs/catalog.ts from `litany explain quadratic-string-concat-fold`; never edited by hand. -->
 
-**perf · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [perf](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 Folding `(^)` over a collection copies the whole accumulator for every
 element: joining n segments allocates quadratically where `String.concat`

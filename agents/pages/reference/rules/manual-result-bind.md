@@ -4,7 +4,9 @@ two-case result match that re-implements Result.bind
 
 <!-- Written by docs/catalog.ts from `litany explain manual-result-bind`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 `match r with Ok x -> E | Error e -> Error e`, with `E` itself
 result-typed and the error returned unchanged, is

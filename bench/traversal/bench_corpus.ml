@@ -22,7 +22,7 @@ let percentile p xs =
   | 0 -> 0.
   | n ->
       let rank = int_of_float (ceil (p /. 100. *. float_of_int n)) in
-      xs.(max 0 (min (n - 1) (rank - 1)))
+      xs.(Int.max 0 (Int.min (n - 1) (rank - 1)))
 
 type rep = {
   entries : int;
@@ -74,7 +74,7 @@ let measure ~cmt_root ~source_root ~rules () =
     entries;
   let sorted =
     let a = Array.of_list !analyze_ms in
-    Array.sort compare a;
+    Array.sort Float.compare a;
     a
   in
   {
@@ -121,7 +121,7 @@ let () =
         prerr_endline ("bench_corpus: unknown argument " ^ arg);
         exit 2
   in
-  parse (List.tl (Array.to_list Sys.argv));
+  parse (match Array.to_list Sys.argv with [] -> [] | _ :: args -> args);
   match !corpus with
   | None ->
       prerr_endline

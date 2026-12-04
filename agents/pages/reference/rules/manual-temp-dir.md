@@ -4,7 +4,9 @@ temp file removed and re-created as a directory
 
 <!-- Written by docs/catalog.ts from `litany explain manual-temp-dir`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: sometimes · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | some findings | 1.0 |
 
 `Filename.temp_file` creates the file exclusively — that exclusivity
 is its entire security contract. Removing the file and re-creating its

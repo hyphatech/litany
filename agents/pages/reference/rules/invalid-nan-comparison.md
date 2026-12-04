@@ -4,7 +4,9 @@ comparison with nan is a compile-time constant
 
 <!-- Written by docs/catalog.ts from `litany explain invalid-nan-comparison`; never edited by hand. -->
 
-**correctness · error · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [correctness](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 IEEE 754 makes `nan` unordered with everything, itself included: `=`,
 `<`, `>`, `<=`, and `>=` against `nan` are always `false` and `<>` is

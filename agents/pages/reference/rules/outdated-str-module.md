@@ -4,7 +4,9 @@ reference into the outdated Str module
 
 <!-- Written by docs/catalog.ts from `litany explain outdated-str-module`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 `Str` funnels every match through one global state: each
 `Str.string_match` stores its groups in hidden cells that the next match —

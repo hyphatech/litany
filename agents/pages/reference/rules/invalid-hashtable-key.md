@@ -4,7 +4,9 @@ polymorphic Hashtbl operation on a value proved functional
 
 <!-- Written by docs/catalog.ts from `litany explain invalid-hashtable-key`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `Stdlib.Hashtbl`'s default operations hash and compare keys with the
 polymorphic primitives. A functional key is broken at runtime, but not

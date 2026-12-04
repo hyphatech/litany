@@ -4,7 +4,9 @@ comparable abstract type whose interface exposes no printer
 
 <!-- Written by docs/catalog.ts from `litany explain missing-printer`; never edited by hand. -->
 
-**pedantic · warning · nursery · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [pedantic](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | none | 1.0 |
 
 An interface that already exposes `equal`, `compare`, or
 `to_string` for its abstract type has declared it a

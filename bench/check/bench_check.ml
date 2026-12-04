@@ -20,8 +20,10 @@
    defaults to all,nursery — the full catalog, the prototype's workload. *)
 
 let median xs =
-  let sorted = List.sort compare xs in
-  List.nth sorted (List.length sorted / 2)
+  let sorted = List.sort Float.compare xs in
+  match List.nth_opt sorted (List.length sorted / 2) with
+  | Some x -> x
+  | None -> invalid_arg "median: no samples"
 
 let tmp_name =
   let counter = ref 0 in
@@ -110,7 +112,7 @@ let () =
         prerr_endline ("bench-check: unknown argument " ^ arg);
         exit 2
   in
-  parse (List.tl (Array.to_list Sys.argv));
+  parse (match Array.to_list Sys.argv with [] -> [] | _ :: args -> args);
   let litany, corpus =
     match (!litany, !corpus) with
     | Some l, Some c -> (l, c)
@@ -134,7 +136,8 @@ let () =
   (* Workers: medians per -j over [reps] runs, every page byte-compared
      against the -j 1 reference. One discarded warmup primes the FS cache. *)
   let reference = tmp_name "ref" in
-  ignore (run litany (base @ [ "-j"; "1"; "--no-cache" ]) ~out:reference);
+  ignore
+    (run litany (base @ [ "-j"; "1"; "--no-cache" ]) ~out:reference : float);
   let j1 = ref 0. in
   List.iter
     (fun j ->
@@ -189,4 +192,4 @@ let () =
   Sys.remove cold_out;
   Sys.remove reference;
   (* Best-effort scratch cleanup; the cache dir is bench-local. *)
-  ignore (Sys.command (Filename.quote_command "rm" [ "-rf"; cache_dir ]))
+  ignore (Sys.command (Filename.quote_command "rm" [ "-rf"; cache_dir ]) : int)

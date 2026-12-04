@@ -4,7 +4,9 @@ comparison with None spells an Option predicate
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-option-comparison`; never edited by hand. -->
 
-**pedantic · warning · stable · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [pedantic](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | some findings | 1.0 |
 
 `o = None` and `o <> None` are `Option.is_none o` and
 `Option.is_some o` spelled through the polymorphic comparison. The

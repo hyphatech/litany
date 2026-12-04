@@ -4,7 +4,9 @@ use of Obj.magic
 
 <!-- Written by docs/catalog.ts from `litany explain unsafe-obj-magic`; never edited by hand. -->
 
-**restriction · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [restriction](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 `Obj.magic` bypasses the type system entirely: the checker accepts
 any use at any type, and a mistake becomes memory corruption at run time,

@@ -4,7 +4,9 @@ two-case option match that re-implements Option.bind
 
 <!-- Written by docs/catalog.ts from `litany explain manual-option-bind`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 `match o with Some y -> E | None -> None`, with `E` itself
 option-typed (the match's typing guarantees it), is

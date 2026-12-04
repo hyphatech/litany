@@ -25,11 +25,11 @@ all, cherry-picked by exact name:
   $ litany rules | grep -E "^ignored-result "
   ignored-result                            restriction  stable   never      off  result or option value is discarded by a wildcard binding
 
-The summary counts the whole catalog, names the default-set law, and
-names the cherry-picked tier (restriction is outside all):
+The summary counts the catalog, the rules on by default, the experimental
+ones and the restrictions, which all leaves out, so each is turned on by name:
 
   $ litany rules | tail -1
-  84 rules · 30 on by default (stable correctness, suspicious, perf) · 14 restriction (cherry-picked; outside all) · 16 nursery
+  84 rules, 30 on by default. 16 are experimental. 14 are restrictions, each turned on by name.
 
 One line per rule plus the summary — the table and the count cannot
 disagree:

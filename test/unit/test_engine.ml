@@ -10,6 +10,9 @@
    contract is exercised by fabricating locations. *)
 
 open Windtrap
+
+exception Boom of string
+
 module Engine = Litany.Engine
 module Report = Litany.Engine.Report
 module Rule = Litany.Rule
@@ -264,10 +267,10 @@ let kinds_tests =
                     (fun (d : Typedtree.type_declaration) -> d.typ_name.txt)
                     ds
                 in
-                [
-                  Finding.v ~loc:(List.hd ds).Typedtree.typ_name.loc
-                    (String.concat "," names);
-                ])
+                match ds with
+                | [] -> []
+                | (d : Typedtree.type_declaration) :: _ ->
+                    [ Finding.v ~loc:d.typ_name.loc (String.concat "," names) ])
           in
           let rep = run ~rules:[ r ] [ entry_kinds () ] in
           (* Anchors ascend in source order, so report order is group
@@ -359,8 +362,9 @@ let kinds_tests =
           let r =
             Rule.export (meta "exp") (fun u x ->
                 let anchor =
-                  (List.hd (Litany.Unit.implementation u).Typedtree.str_items)
-                    .Typedtree.str_loc
+                  match (Litany.Unit.implementation u).Typedtree.str_items with
+                  | item :: _ -> item.Typedtree.str_loc
+                  | [] -> Location.none
                 in
                 let k =
                   match Litany.Unit.Export.kind x with
@@ -618,7 +622,7 @@ let failure_tests =
                 | Typedtree.Texp_constant (Asttypes.Const_int 41) ->
                     [ Finding.v ~loc:e.exp_loc "before boom" ]
                 | Typedtree.Texp_constant (Asttypes.Const_int 1) ->
-                    failwith "boom"
+                    raise (Boom "boom")
                 | _ -> [])
           in
           let rep =
@@ -795,15 +799,13 @@ let suppression_tests =
       test "no rule may take an engine-owned audit name" (fun () ->
           raises_match
             (function Invalid_argument _ -> true | _ -> false)
-            (fun () ->
-              run ~rules:[ flag_int ~name:"unused-allow" () ] [] |> ignore);
+            (fun () -> run ~rules:[ flag_int ~name:"unused-allow" () ] []);
           raises_match
             (function Invalid_argument _ -> true | _ -> false)
             (fun () ->
               run
                 ~catalog:[ flag_int ~name:"unfulfilled-expect" () ]
-                ~rules:[] []
-              |> ignore));
+                ~rules:[] []));
       test "a floating directive covers the rest of the file" (fun () ->
           let rep = run ~rules:[ flag_int () ] [ allow_entry flo_source ] in
           equal shape_t
@@ -921,7 +923,9 @@ let suppression_tests =
             (messages rep);
           equal int 1 (Report.exit_code rep));
       test "a failed rule's directives audit nothing on that unit" (fun () ->
-          let bomb = Rule.expr (meta "flag-int") (fun _ _ -> failwith "boom") in
+          let bomb =
+            Rule.expr (meta "flag-int") (fun _ _ -> raise (Boom "boom"))
+          in
           let rep = run ~rules:[ bomb ] [ allow_entry alw_source ] in
           equal shape_t [] (shape rep);
           equal suppressed_t [] (suppressed_shape rep);
@@ -1302,7 +1306,7 @@ let unit_cache_tests =
           same_report plain rep);
       test "a unit with a rule failure is reported but never stored" (fun () ->
           let tbl, uc = store_all () in
-          let boom = Rule.expr (meta "boom") (fun _ _ -> failwith "boom") in
+          let boom = Rule.expr (meta "boom") (fun _ _ -> raise (Boom "boom")) in
           let rep =
             Engine.run ~unit_cache:uc ~rules:[ boom ] ~catalog:[ boom ]
               ~roster:(Litany.Roster.v [ entry_a () ])

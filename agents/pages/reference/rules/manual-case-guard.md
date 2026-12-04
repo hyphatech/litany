@@ -4,7 +4,9 @@ case body that is immediately an if-then-else
 
 <!-- Written by docs/catalog.ts from `litany explain manual-case-guard`; never edited by hand. -->
 
-**pedantic · warning · nursery · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [pedantic](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | none | 1.0 |
 
 A case whose right-hand side is immediately `if c then a else b` can
 often become two cases with a `when` guard, letting each outcome carry

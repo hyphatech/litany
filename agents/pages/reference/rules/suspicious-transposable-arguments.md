@@ -4,7 +4,9 @@ three adjacent same-typed unlabeled parameters
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-transposable-arguments`; never edited by hand. -->
 
-**pedantic · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [pedantic](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 Two adjacent same-typed unlabeled parameters include the symmetric
 operations — `equal`, `compare`, `append`, `levenshtein` — where labels

@@ -4,7 +4,9 @@ exported value unreachable from any root
 
 <!-- Written by docs/catalog.ts from `litany explain dead-code`; never edited by hand. -->
 
-**suspicious · warning · nursery · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | none | 1.0 |
 
 An exported value no chain of live code reaches is dead: not used
 directly, and every path that mentions it starts from something itself

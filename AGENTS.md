@@ -15,7 +15,7 @@ is for anyone changing it, human or agent. Users start at
 ```sh
 make setup     # once: the switch hypha-litany and litany's test tools
 make test      # every test, and litany over itself
-make lint      # formatting and the release build
+make lint      # formatting, the release build, and Hypha's rules by litany
 make coverage  # the tests' coverage, held to its floor; CI runs it
 make mutate    # the mutants no test kills, to weigh
 make bench     # the timing gate, on a quiet machine
@@ -78,9 +78,25 @@ Hypha's rules, each with its reason here, and nowhere else:
 - **`Unix.gettimeofday`** in `lib/progress.ml` and for the cache's stamps in
   `lib/driver.ml`, and throughout `bench/`: the stdlib has no monotonic clock,
   and no dependency is worth a meter line, a coarse eviction age or a benchmark.
-- **`open Litany`** in `lib/rules/` and **`open Cmdliner`** in `bin/`: the first
-  is the rule author's whole vocabulary, and the second a library of combinators
-  every line of those files reads.
+- **`open Litany`** in `lib/rules/`, **`open Cmdliner`** in `bin/` and
+  **`open Windtrap`** in `test/`: the first is the rule author's whole
+  vocabulary, the second a library of combinators every line of those files
+  reads, and the third the tests' vocabulary, which every test file opens.
+  `examples/custom-binary/my_rules/my_rules.ml` opens `Litany` as a rule
+  author does, and the site shows the file whole.
+- **`test/vendor_ocamlc_loc/` is dune's code, not litany's**: the parser of
+  the report page's grammar, vendored as the tests' oracle and kept as dune
+  wrote it, so no rule is held over it.
+- **The `litany` file holds all of Hypha's, and adds only what is
+  litany's**: the fixture trees, and a `per-path` for each place this list
+  names -- the three driver files and `bench/` for `restricted-dependency`,
+  `lib/rules/`, `bin/`, `test/` and the example for
+  `open-of-ordinary-module`, and the vendored parser for every rule. Why: one
+  set of rules holds every repository, and an exception is read with its
+  reason. Symptom: a rule dropped from `select` or `extend`, or a `per-path`
+  or a `[@litany.allow]` with no reason. A `per-path` hides every name its
+  rule refuses, so `min`, `max` and `compare` in the driver files and
+  `bench/` are held by reading.
 
 ## Releases
 

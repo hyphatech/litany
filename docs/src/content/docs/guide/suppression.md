@@ -30,7 +30,7 @@ reported.
 ## What attributes can't cover
 
 - Text rules (`trailing-whitespace`, `missing-final-newline`) aren't tied to a
-  node; use [`per-path`](/litany/guide/configuration/#ignoring-by-path).
+  node. Use [`per-path`](/litany/guide/configuration/#ignoring-by-path).
 - In a unit whose source doesn't parse, such as one using cppo, attributes are
   unavailable. Typed rules still run, and the summary says so.
 

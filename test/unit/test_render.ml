@@ -15,6 +15,9 @@
    their justification. *)
 
 open Windtrap
+
+exception Boom of string
+
 module Engine = Litany.Engine
 module Rule = Litany.Rule
 module Finding = Litany.Finding
@@ -359,12 +362,12 @@ let golden_tests =
               and corroboration unavailable\n")
             (render (report ~rules:[ flag_int () ] [ entry_nope () ])));
       test "rule failures are listed under the summary" (fun () ->
-          let bomb = Rule.expr (meta "bomb") (fun _ _ -> failwith "boom") in
+          let bomb = Rule.expr (meta "bomb") (fun _ _ -> raise (Boom "boom")) in
           equal string
             ("1 rule selected \xc2\xb7 1 unit \xc2\xb7 0 findings \xc2\xb7 0 \
               skipped\n"
            ^ "rule bomb failed on fixtures/engine/plain/emit_a.ml: \
-              Failure(\"boom\")\n")
+              Dune__exe__Test_render.Boom(\"boom\")\n")
             (render (report ~rules:[ bomb ] [ entry_a () ])));
     ]
 
@@ -455,8 +458,10 @@ let grammar_tests =
           in
           let reports = Ocamlc_loc.parse out in
           equal (list string) [ a_loc "13-15"; a_loc "18-19" ] (locations out);
-          equal string "first\n  deeper\nlast"
-            (List.hd reports).Ocamlc_loc.message);
+          match reports with
+          | (first : Ocamlc_loc.report) :: _ ->
+              equal string "first\n  deeper\nlast" first.message
+          | [] -> fail "the page parsed to no report");
       test "a multi-line span is the lines L-M form" (fun () ->
           let out = render (report ~rules:[ two_line_span ] [ entry_a () ]) in
           equal (list string)

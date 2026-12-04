@@ -115,7 +115,7 @@ let lines_and_line =
             let sp = require_some ~msg:(string_of_int n) (Source.line s n) in
             equal string
               ~msg:(Printf.sprintf "line %d" n)
-              (List.nth parts (n - 1))
+              (require_some (List.nth_opt parts (n - 1)))
               (require_some (Source.slice s sp))
           done);
     ]
@@ -127,7 +127,7 @@ let slicing =
         Gen.(pair gen_contents (pair (int_range 0 40) (int_range 0 40)))
         (fun (contents, (a, b)) ->
           let s = src contents in
-          let start = min a b and stop = max a b in
+          let start = Int.min a b and stop = Int.max a b in
           let sp = Span.v ~start ~stop in
           let expected =
             if stop <= String.length contents then
@@ -234,7 +234,7 @@ let locations =
         Gen.(pair gen_contents (pair (int_range 0 40) (int_range 0 40)))
         (fun (contents, (a, b)) ->
           let s = src contents in
-          let sp = Span.v ~start:(min a b) ~stop:(max a b) in
+          let sp = Span.v ~start:(Int.min a b) ~stop:(Int.max a b) in
           if Span.stop sp <= Source.length s then
             let loc = require_some (Source.location s sp) in
             equal span sp (Span.of_location loc));

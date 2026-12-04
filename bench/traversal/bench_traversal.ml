@@ -51,7 +51,7 @@ let cases =
         let loaded = load resolver entry in
         (* Pay the demand-gated parse before sampling: the steady-state
            cost is traversal + dispatch, not the one-time decode. *)
-        ignore (analyze ~loaded entry);
+        ignore (analyze ~loaded entry : Litany.Engine.Report.t);
         (loaded, entry))
       "analyze"
       (fun (loaded, entry) -> analyze ~loaded entry);
@@ -120,7 +120,7 @@ let rule7_gate () =
    runtest rule's invocation): a filtered, listing, blessing, or help run
    must not trigger a second measurement. *)
 let whole_suite_check argv =
-  Array.to_list argv |> List.tl
+  (match Array.to_list argv with [] -> [] | _ :: args -> args)
   |> List.for_all (fun arg -> List.mem arg [ "check"; "--quick"; "--precise" ])
 
 let () =

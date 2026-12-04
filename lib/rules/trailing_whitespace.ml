@@ -42,7 +42,7 @@ let string_ranges text =
   Fun.protect
     ~finally:(fun () -> Warnings.restore warnings)
     (fun () ->
-      let (_ : Warnings.alert option) = Warnings.parse_options false "-a" in
+      ignore (Warnings.parse_options false "-a" : Warnings.alert option);
       go [])
 
 let rule =

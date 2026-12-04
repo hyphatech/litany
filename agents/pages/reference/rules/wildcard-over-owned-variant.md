@@ -4,7 +4,9 @@ a wildcard arm in a match over a variant the code owns
 
 <!-- Written by docs/catalog.ts from `litany explain wildcard-over-owned-variant`; never edited by hand. -->
 
-**restriction · warning · nursery · since 1.1 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [restriction](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | none | 1.1 |
 
 A match over a variant the code owns names every case, so a
 constructor added later is a compile error at every match that should

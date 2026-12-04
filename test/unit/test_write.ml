@@ -34,7 +34,7 @@ let () =
          test "no temp residue after success or failure" (fun () ->
              in_dir @@ fun dir ->
              let path = Filename.concat dir "out" in
-             ignore (W.atomic ~path "bytes");
+             require_ok (W.atomic ~path "bytes");
              (match W.atomic ~path:(Filename.concat dir "no/such/dir") "x" with
              | Ok () -> fail "write into a missing directory succeeded"
              | Error _ -> ());
@@ -61,11 +61,14 @@ let () =
          test "a failed write leaves the target's bytes alone" (fun () ->
              in_dir @@ fun dir ->
              let path = Filename.concat dir "out" in
-             ignore (W.atomic ~path "keep");
+             require_ok (W.atomic ~path "keep");
              (* A directory in place of the temp target's rename destination:
              rename over an existing non-empty directory fails. *)
              let clash = Filename.concat dir "clash" in
              Unix.mkdir clash 0o755;
-             ignore (W.atomic ~path:(Filename.concat clash "no/way") "x");
+             ignore
+               (require_error
+                  (W.atomic ~path:(Filename.concat clash "no/way") "x")
+                 : string);
              equal string "keep" (read path));
        ]

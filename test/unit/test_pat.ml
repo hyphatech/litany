@@ -275,12 +275,12 @@ let constant_tests =
         (fun () ->
           let e = find "List.length xs" in
           let calls = ref 0 in
-          let _ =
-            run
-              Pat.(apply (ident "Stdlib.List.length") (__ ^:: nil))
-              e
-              (fun _ -> incr calls)
-          in
+          ignore
+            (run
+               Pat.(apply (ident "Stdlib.List.length") (__ ^:: nil))
+               e
+               (fun _ -> incr calls)
+              : unit option);
           equal int 1 !calls);
       test "a failed match never applies the continuation" (fun () ->
           (* The mli's contract: captures are staged, and [k] runs exactly
@@ -675,7 +675,10 @@ let views_kinds =
               run
                 Pat.(erecord none)
                 (find "{ px = 40; py = 41 }")
-                (fun fs -> Pat.Lbl.res_head (Pat.Field.label (List.hd fs)))
+                (fun fs ->
+                  match fs with
+                  | field :: _ -> Pat.Lbl.res_head (Pat.Field.label field)
+                  | [] -> None)
             with
             | Some (Some p) -> p
             | _ -> failf "no construction head"
@@ -736,10 +739,16 @@ let registry_tests =
   group "registry"
     [
       test "literal combinators record their names, per namespace" (fun () ->
-          ignore (Pat.ident "Stdlib.List.length");
-          ignore (Pat.ident "Stdlib.List.length");
-          ignore (Pat.idents [ "Stdlib.min"; "Stdlib.(@)" ]);
-          ignore (Pat.typ "Stdlib.result");
+          ignore
+            (Pat.ident "Stdlib.List.length"
+              : (Typedtree.expression, unit, unit) Pat.t);
+          ignore
+            (Pat.ident "Stdlib.List.length"
+              : (Typedtree.expression, unit, unit) Pat.t);
+          ignore
+            (Pat.idents [ "Stdlib.min"; "Stdlib.(@)" ]
+              : (Typedtree.expression, unit, unit) Pat.t);
+          ignore (Pat.typ "Stdlib.result" : (Types.type_expr, unit, unit) Pat.t);
           let values =
             List.map Litany.Naming.Name.to_string (Pat.Registry.names ())
           in

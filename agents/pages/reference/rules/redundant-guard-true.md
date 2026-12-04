@@ -4,7 +4,9 @@ when guard that is literally true or false
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-guard-true`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: sometimes · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | some findings | 1.0 |
 
 A guard that is literally `true` never fails: the case behaves as
 if unguarded, but the `when` costs the reader a double-take and costs

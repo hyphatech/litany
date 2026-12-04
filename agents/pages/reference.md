@@ -54,6 +54,12 @@ on findings, 2 on a refusal and 3 on an internal error.
 | `GITHUB_ACTIONS` | makes `github` the default format |
 | `NO_COLOR`, `OCAML_COLOR` | `NO_COLOR` turns colour off, and `OCAML_COLOR` is `always` or `never` |
 
+## The packages
+
+| Package | Libraries | What it is |
+|---|---|---|
+| `hypha-litany` | none | The `litany` command and its rules. Its libraries are private to its source tree, as below |
+
 ## Libraries
 
 The opam package installs the command alone. Its libraries are private to its

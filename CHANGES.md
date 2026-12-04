@@ -8,6 +8,8 @@
   the experimental ones and the restrictions.
 - The documentation site's Selecting rules page starts with how to turn rules
   on and off.
+- The README's *With an agent* says how to send an agent to the documentation
+  any litany package installs, and the reference has a table of packages.
 
 ## 1.4.0 (2026-11-23)
 

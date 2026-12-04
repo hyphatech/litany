@@ -63,15 +63,14 @@ and [all 84 rules](https://hyphatech.github.io/litany/reference/rules/).
 
 ## With an agent
 
-hypha-litany installs its documentation at `$(opam var hypha-litany:doc)`:
-each page of the site as Markdown, every rule among them, and `llms.txt`,
-which lists them. Your agent reads it when told to, in a line in your
-project's `AGENTS.md`:
+Every package of litany installs its documentation for an agent with it, at
+`$(opam var <package>:doc)`: `llms.txt`, and every page in Markdown. An
+agent reads it when your project's `AGENTS.md` tells it to:
 
 ```md
-Before configuring litany or acting on its findings, read
-`$(opam var hypha-litany:doc)/llms.txt` and the pages it lists for the parts
-you need, and use those parts rather than writing your own.
+Before working with litany, read `llms.txt` in `$(opam var <package>:doc)`,
+for any litany package the project installs, then the pages it lists for the
+parts you need, and use those parts rather than writing your own.
 ```
 
 ## Contributing

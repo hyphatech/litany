@@ -1,4 +1,4 @@
-## Unreleased
+## 1.5.0 (2026-12-04)
 
 - `litany explain` says a rule's state in sentences: whether it is on by
   default and how to turn it on, whether it is experimental, whether its

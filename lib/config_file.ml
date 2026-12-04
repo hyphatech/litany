@@ -303,7 +303,7 @@ let each_key ~context ~keys items handle =
           else
             fail line col "unknown key %S in (%s ...)%s" key context
               (hint ~candidates:keys key)
-      | _ ->
+      | Sexp.Atom _ | Sexp.List _ ->
           fail item.line item.col "expected a (key ...) form in (%s ...)"
             context)
     items

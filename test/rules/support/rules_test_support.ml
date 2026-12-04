@@ -203,10 +203,9 @@ let check_project_marshal rule units =
             match Litany.Unit.load ~resolver ~build_current:true entry with
             | Ok u -> collect u
             | Error sk ->
-                failwith
-                  (Format.asprintf "fixture unit skipped: %s (%a)"
-                     (Litany.Roster.Entry.source entry)
-                     Litany.Unit.Skip.pp sk))
+                failf "fixture unit skipped: %s (%a)"
+                  (Litany.Roster.Entry.source entry)
+                  Litany.Unit.Skip.pp sk)
           (project_entries units)
       in
       (* [Litany.Rule.project] seals each fact as one Marshal frame inside
@@ -228,4 +227,4 @@ let check_project_marshal rule units =
         (list (triple string string int))
         (view (report facts))
         (view (report facts))
-  | _ -> failwith "check_project_marshal: not a project rule"
+  | _ -> fail "check_project_marshal: not a project rule"

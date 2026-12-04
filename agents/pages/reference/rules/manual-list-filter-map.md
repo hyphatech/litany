@@ -4,7 +4,9 @@ recursive function that re-implements List.filter or filter_map
 
 <!-- Written by docs/catalog.ts from `litany explain manual-list-filter-map`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 The cons-or-skip list recursion — keep a (possibly transformed)
 element in one branch, recurse past it in the other — re-implements

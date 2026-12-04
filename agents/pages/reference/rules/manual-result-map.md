@@ -4,7 +4,9 @@ two-case match that transforms one result arm and rebuilds the other
 
 <!-- Written by docs/catalog.ts from `litany explain manual-result-map`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | some findings | 1.0 |
 
 `match r with Ok x -> Ok E | Error e -> Error e` is `Result.map
 (fun x -> E) r`: the error arm provably rebuilds the same payload. The

@@ -4,7 +4,9 @@ a chain of three or more (^) segments
 
 <!-- Written by docs/catalog.ts from `litany explain quadratic-string-concat-chain`; never edited by hand. -->
 
-**pedantic · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [pedantic](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 `(^)` associates to the right, so `a ^ b ^ c` builds `b ^ c` and then
 copies it whole into `a ^ (b ^ c)`: every added segment recopies the ones

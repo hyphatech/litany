@@ -171,8 +171,8 @@ let text ?(color = false) ?(fixes = `Hint) ?(notes_detail = false)
                 && p.pos_cnum <= q.pos_cnum
               then
                 let lead = p.pos_cnum - Span.start sp in
-                let stop = min q.pos_cnum (Span.stop sp) in
-                let count = max 1 (stop - p.pos_cnum) in
+                let stop = Int.min q.pos_cnum (Span.stop sp) in
+                let count = Int.max 1 (stop - p.pos_cnum) in
                 add "%s%s"
                   (String.make (String.length gutter + lead) ' ')
                   (paint (sev_color severity) (String.make count '^'))));

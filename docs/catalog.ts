@@ -88,6 +88,26 @@ function body(doc: string): string {
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
+// A rule's facts, as a table apart from its doc: its group, whether it runs
+// by default, whether it is experimental, whether its findings carry a fix,
+// and since when. The row gives all but the version, which only
+// `litany explain` prints.
+function facts(row: Row, policy: string): string[] {
+  const since = /Added in ([^ ]+)\.$/.exec(policy)?.[1];
+  if (!since) {
+    console.error(`litany explain ${row.name} names no version: ${policy}`);
+    process.exit(2);
+  }
+  const on = row.state === "on" ? "on" : "[off](/litany/guide/selecting-rules/#turn-rules-on-and-off)";
+  const stability = row.stability === "nursery" ? "experimental" : "stable";
+  const fix = { never: "none", sometimes: "some findings", always: "every finding" }[row.fix];
+  return [
+    "| Group | Default | Stability | Fix | Since |",
+    "|---|---|---|---|---|",
+    `| [${row.group}](/litany/guide/selecting-rules/#groups) | ${on} | ${stability} | ${fix} | ${since} |`,
+  ];
+}
+
 for (const row of rows) {
   const [, policy, , ...doc] = litany("explain", row.name).trimEnd().split("\n");
   writeFileSync(
@@ -100,7 +120,7 @@ for (const row of rows) {
       "",
       generated(`litany explain ${row.name}`),
       "",
-      `**${policy}**`,
+      ...facts(row, policy),
       "",
       body(doc.join("\n")),
     ].join("\n"),
@@ -125,10 +145,7 @@ writeFileSync(
     "",
     generated("litany rules"),
     "",
-    "[Selecting rules](/litany/guide/selecting-rules/) says what the columns",
-    "decide.",
-    "",
-    `**${total}**`,
+    `${total} [Selecting rules](/litany/guide/selecting-rules/) explains the columns.`,
     "",
     "| Rule | Group | Stability | Fix | Default | Finds |",
     "|---|---|---|---|---|---|",

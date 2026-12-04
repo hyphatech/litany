@@ -4,7 +4,9 @@ List.map feeding concatenation builds an intermediate list
 
 <!-- Written by docs/catalog.ts from `litany explain needless-list-map-before-concat`; never edited by hand. -->
 
-**perf · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [perf](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `List.concat (List.map f xs)` builds a complete intermediate list of
 lists only for the concatenation to traverse and discard it;

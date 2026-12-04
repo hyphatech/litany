@@ -4,10 +4,7 @@ Every rule litany has.
 
 <!-- Written by docs/catalog.ts from `litany rules`; never edited by hand. -->
 
-[Selecting rules](../guide/selecting-rules.md) says what the columns
-decide.
-
-**84 rules · 30 on by default (stable correctness, suspicious, perf) · 14 restriction (cherry-picked; outside all) · 16 nursery**
+84 rules, 30 on by default. 16 are experimental. 14 are restrictions, each turned on by name. [Selecting rules](../guide/selecting-rules.md) explains the columns.
 
 | Rule | Group | Stability | Fix | Default | Finds |
 |---|---|---|---|---|---|

@@ -4,7 +4,9 @@ exported value never used by another unit
 
 <!-- Written by docs/catalog.ts from `litany explain unused-export`; never edited by hand. -->
 
-**suspicious · warning · nursery · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | none | 1.0 |
 
 An exported value no other unit of the workspace references is
 surface a maintainer must read, document, and keep compiling for

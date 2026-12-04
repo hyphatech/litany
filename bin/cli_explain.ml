@@ -36,15 +36,31 @@ let explain name =
   | Error code -> code
   | Ok r ->
       Printf.printf "%s — %s\n" (Litany.Rule.name r) (Litany.Rule.summary r);
-      Printf.printf "%s · %s · %s · since %s · fix: %s · %s\n"
-        (Litany.Rule.Group.to_string (Litany.Rule.group r))
-        (match Litany.Rule.Severity.of_group (Litany.Rule.group r) with
-        | Litany.Rule.Severity.Error -> "error"
-        | Litany.Rule.Severity.Warning -> "warning")
-        (Litany.Rule.Stability.to_string (Litany.Rule.stability r))
-        (Litany.Rule.since r) (Cli_common.fix_word r)
-        (if Litany.Rule.on_by_default r then "on by default"
-         else "off by default");
+      (* One line of sentences, the default first: what a reader with a
+         finding, or deciding to adopt the rule, needs before the doc. *)
+      let name = Litany.Rule.name r in
+      let sentences =
+        [
+          (if Litany.Rule.on_by_default r then "On by default."
+           else
+             Printf.sprintf "Off by default: turn it on with `(extend %s)`."
+               name);
+        ]
+        @ (match Litany.Rule.Severity.of_group (Litany.Rule.group r) with
+          | Litany.Rule.Severity.Error -> [ "Reported as an error." ]
+          | Litany.Rule.Severity.Warning -> [])
+        @ (match Litany.Rule.stability r with
+          | Litany.Rule.Stability.Nursery -> [ "Experimental." ]
+          | Litany.Rule.Stability.Stable -> [])
+        @ [
+            (match Litany.Rule.fix r with
+            | Litany.Fix.Always -> "Every finding has an automatic fix."
+            | Litany.Fix.Sometimes -> "Some findings have an automatic fix."
+            | Litany.Fix.Never -> "No automatic fix.");
+            Printf.sprintf "Added in %s." (Litany.Rule.since r);
+          ]
+      in
+      print_endline (String.concat " " sentences);
       print_newline ();
       let doc = Litany.Rule.doc r in
       print_string doc;

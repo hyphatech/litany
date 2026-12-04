@@ -53,7 +53,7 @@ let rule =
 
 - **Name**: kebab-case, defect first (`needless-`, `suspicious-`, `redundant-`,
   `unsafe-`, `manual-`, `quadratic-`, `invalid-`, `restricted-`). A name is
-  forever; a rename keeps the old one as an alias.
+  forever, and a rename keeps the old one as an alias.
 - **Group**: what the rule detects, not how confident you are
   ([groups](selecting-rules.md#groups)).
 - **Stability**: every new rule is `Nursery`: write
@@ -154,12 +154,12 @@ let n11 =
 
 `Support.check_markers` fails on any unmarked finding or unfired marker.
 `Support.check_fixed` compares the fixes with a `.fixed.ml` golden, which
-`fixtures/dune` also compiles; a rule with unsafe fixes adds a second golden
+`fixtures/dune` also compiles. A rule with unsafe fixes adds a second golden
 under `~unsafe:true`. Copy `test/rules/needless_list_length/`, and run it with
 `dune runtest test/rules/needless_list_length`.
 
 ocamlformat can move a trailing comment off its line after `=`, `with` or
-`function`; put the marker in the binding's head instead
+`function`, so put the marker in the binding's head instead
 (`let rec map4 (* FIRE *) f l = ...`).
 
 ## Pitfalls

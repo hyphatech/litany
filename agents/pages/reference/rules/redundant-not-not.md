@@ -4,7 +4,9 @@ double boolean negation
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-not-not`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | some findings | 1.0 |
 
 `not (not e)` is `e`: `not` is total and effect-free, and `e` is
 evaluated exactly once in both forms, so the double negation is pure

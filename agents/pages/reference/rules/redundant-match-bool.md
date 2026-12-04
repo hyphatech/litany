@@ -4,7 +4,9 @@ boolean match interrupting an if/else chain
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-match-bool`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | some findings | 1.0 |
 
 A two-case match on a boolean — `match e with true -> a | false ->
 b`, or the `function` form — is `if`/`else` in longhand. Standalone,

@@ -4,7 +4,9 @@ total handler around eio code converts cancellation into a value
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-swallowed-cancellation`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: sometimes · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | some findings | 1.0 |
 
 Eio delivers fiber cancellation as the `Eio.Cancel.Cancelled`
 exception out of any suspending operation, and a handler must let it

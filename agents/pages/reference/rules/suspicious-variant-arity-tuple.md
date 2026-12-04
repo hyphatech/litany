@@ -4,7 +4,9 @@ constructor whose one argument is a parenthesized tuple
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-variant-arity-tuple`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `C of int * int` declares a two-field constructor — one block,
 fields inline. `C of (int * int)` declares a one-field constructor

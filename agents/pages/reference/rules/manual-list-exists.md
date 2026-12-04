@@ -4,7 +4,9 @@ recursive function that re-implements List.exists
 
 <!-- Written by docs/catalog.ts from `litany explain manual-list-exists`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 A recursive function whose body is the two-case list recursion
 returning `false` on `[]` and `E || self … tl` on cons re-implements

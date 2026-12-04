@@ -305,7 +305,7 @@ let eviction =
           with_cache (fun t ~root:_ ~ws:_ ->
               Cache.store t ~now:t0 (key ()) "payload";
               Sys.remove (entry_path t (key ()));
-              ignore (Cache.sweep t ~now:t0 ~read:[]);
+              ignore (Cache.sweep t ~now:t0 ~read:[] : Cache.sweep);
               is_false (Sys.file_exists (entry_path t (key ()) ^ ".stamp"))));
       test "leftover temp files are deleted" (fun () ->
           with_cache (fun t ~root:_ ~ws:_ ->
@@ -314,7 +314,7 @@ let eviction =
                 Filename.concat (Cache.dir t) ".litany.99999.7.tmp"
               in
               write_file residue "half-written";
-              ignore (Cache.sweep t ~now:t0 ~read:[]);
+              ignore (Cache.sweep t ~now:t0 ~read:[] : Cache.sweep);
               is_false (Sys.file_exists residue)));
       test "stamping a key never read is harmless" (fun () ->
           with_cache (fun t ~root:_ ~ws:_ ->
@@ -391,7 +391,7 @@ let workspaces =
           with_cache (fun t ~root ~ws:_ ->
               let stray = Filename.concat root "README" in
               write_file stray "not a workspace";
-              ignore (Cache.sweep t ~now:t0 ~read:[]);
+              ignore (Cache.sweep t ~now:t0 ~read:[] : Cache.sweep);
               is_true (Sys.file_exists stray)));
     ]
 

@@ -4,7 +4,9 @@ pure projection discarded where the compiler cannot warn
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-sequence-ignored-value`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 In `e1; e2` the compiler warns on a non-unit `e1` (warning 10) —
 except when `e1`'s type is a type variable, where it must stay silent

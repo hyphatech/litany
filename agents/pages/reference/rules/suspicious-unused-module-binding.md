@@ -4,7 +4,9 @@ module binding the unit never uses and never exports
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-unused-module-binding`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 A named module binding that the unit never references, and that
 nothing outside the unit can reference, is dead text: a local

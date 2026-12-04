@@ -13,7 +13,7 @@ let gen_span =
   let open Gen in
   with_pp Span.pp
     (let+ a = int_range 0 200 and+ b = int_range 0 200 in
-     Span.v ~start:(min a b) ~stop:(max a b))
+     Span.v ~start:(Int.min a b) ~stop:(Int.max a b))
 
 let gen_offset = Gen.int_range (-10) 220
 

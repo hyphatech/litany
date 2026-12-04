@@ -4,7 +4,9 @@ bind of a fresh return wraps a value only to unwrap it
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-return-bind`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 Binding a freshly returned value is the left identity law: the wrap is
 undone by the bind, so applying the callback to the value directly says

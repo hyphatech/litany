@@ -5,7 +5,7 @@ markdown doc — the same source odoc renders on the docs site.
 
   $ litany explain needless-list-length
   needless-list-length — List.length compared with 0 or 1 to test emptiness
-  perf · warning · stable · since 1.0 · fix: sometimes · on by default
+  On by default. Some findings have an automatic fix. Added in 1.0.
   
   Comparing `List.length` with a constant zero or one to ask "is this
   list empty?" walks the whole list to answer a constant-time question.

@@ -9,6 +9,9 @@
    [@litany.root] annotation) plus one executable. *)
 
 open Windtrap
+
+exception Collect_boom
+
 module Support = Rules_test_support
 
 let rule = Litany_rules.Unused_export.rule
@@ -182,7 +185,7 @@ let honesty =
               (Litany.Rule.meta ~name:"boom-collect"
                  ~group:Litany.Rule.Suspicious ~since:"1.0"
                  ~fix:Litany.Rule.Never ~summary:"test rule" ~doc:"test rule" ())
-              ~collect:(fun _ -> failwith "collect boom")
+              ~collect:(fun _ -> raise Collect_boom)
               ~report:(fun _ -> [])
           in
           let rep = Support.project_report [ rule; boom ] (units ()) in

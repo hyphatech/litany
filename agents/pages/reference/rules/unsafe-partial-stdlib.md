@@ -4,7 +4,9 @@ reference to a partial stdlib eliminator
 
 <!-- Written by docs/catalog.ts from `litany explain unsafe-partial-stdlib`; never edited by hand. -->
 
-**restriction · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [restriction](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 The stdlib's partial eliminators raise on the case their type admits
 but their contract excludes: `List.hd` and `List.tl` raise `Failure` on

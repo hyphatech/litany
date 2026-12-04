@@ -380,7 +380,7 @@ module Parallel = struct
           | None -> 1
           | Some p -> (
               match (Unix.stat p).Unix.st_size with
-              | s -> max 1 s
+              | s -> Int.max 1 s
               | exception Unix.Unix_error _ -> 1)
         in
         let k = least_loaded () in
@@ -625,7 +625,7 @@ module Parallel = struct
   let check ~progress ~jobs ~cache ~rules ~catalog ~keep ~roster ~build_current
       =
     let entries = Roster.entries roster in
-    let jobs = min jobs (List.length entries) in
+    let jobs = Int.min jobs (List.length entries) in
     if jobs < 2 then None
     else begin
       let shards = split ~shards:jobs entries in
@@ -1040,7 +1040,7 @@ let apply_pass ~unsafe ~into report ~baselines =
 let run_engine ~progress ~label ~jobs ~cache roster ~build_current ~rules
     ~catalog ~keep =
   let total = List.length (Roster.entries roster) in
-  Progress.jobs progress (max 1 (min jobs total));
+  Progress.jobs progress (Int.max 1 (Int.min jobs total));
   Progress.counting progress ~label ~total;
   match
     if jobs > 1 then

@@ -4,7 +4,9 @@ comparison with a boolean constant
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-boolean-comparison`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: sometimes · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | some findings | 1.0 |
 
 Comparing a boolean with `true` or `false` restates the operand:
 `x = true` is `x`, `x = false` is `not x`. The comparison adds noise and

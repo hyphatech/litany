@@ -4,7 +4,9 @@ work between catching and re-raising can overwrite the backtrace
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-lost-backtrace`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `raise e` on a handler-bound exception compiles to a backtrace-
 preserving reraise — but what it preserves is the *current* per-domain

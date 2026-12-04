@@ -4,7 +4,9 @@ bind into a bare return re-wraps the value unchanged
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-bind-return`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 Binding a computation into its monad's own `return` is the right
 identity law: every value is re-wrapped exactly as it arrived, so the

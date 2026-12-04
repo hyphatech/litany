@@ -4,7 +4,9 @@ option converted to a list only to take its head back
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-option-roundtrip`; never edited by hand. -->
 
-**perf · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [perf](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `List.nth_opt (Option.to_list o) 0` allocates an intermediate list
 just to rebuild the option it started from — the whole expression is `o`.

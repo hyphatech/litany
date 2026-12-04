@@ -4,7 +4,9 @@ structural comparison with a function operand
 
 <!-- Written by docs/catalog.ts from `litany explain invalid-function-comparison`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 Structural comparison of functions is meaningless: `compare` raises
 `Invalid_argument` on distinct closures, and `=` either raises or answers

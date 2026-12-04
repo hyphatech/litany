@@ -8,7 +8,7 @@
 
 ## Guides
 
-- [Selecting rules](pages/guide/selecting-rules.md): Groups, stability, fix promises and the project rules.
+- [Selecting rules](pages/guide/selecting-rules.md): Choose which rules run.
 - [Configuration](pages/guide/configuration.md): The litany file: what runs, what each rule is told, and which reports are dropped by path.
 - [Suppression](pages/guide/suppression.md): Silencing one finding with a reason, and the audits that keep suppressions honest.
 - [Fixing](pages/guide/fixing.md): Safe and unsafe fixes, the checks on every write, and where --fix refuses.

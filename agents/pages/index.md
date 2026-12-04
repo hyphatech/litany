@@ -21,7 +21,7 @@ naming both versions.
 
 ## Lint a project
 
-A dune project needs no configuration; any other build system reaches litany
+A dune project needs no configuration. Any other build system reaches litany
 through [a unit file](guide/build-integration.md#unit-files). Given this
 library:
 

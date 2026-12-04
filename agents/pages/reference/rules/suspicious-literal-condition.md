@@ -4,7 +4,9 @@ if over a literal true or false condition
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-literal-condition`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 A literal `true`/`false` condition makes one branch dead and the
 `if` a lie — almost always a debugging leftover or an unfinished edit.

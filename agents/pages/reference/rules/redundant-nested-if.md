@@ -4,7 +4,9 @@ else-less if directly nested in an else-less if
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-nested-if`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | some findings | 1.0 |
 
 An else-less `if` whose then-branch is directly another else-less
 `if` is one condition spelled as two: `&&`'s short-circuit evaluates

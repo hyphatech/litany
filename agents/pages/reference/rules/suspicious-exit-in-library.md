@@ -4,7 +4,9 @@ exit referenced in library code
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-exit-in-library`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `Stdlib.exit` terminates the process, runs the `at_exit` handlers,
 and denies every caller above the library a say. Inside library code

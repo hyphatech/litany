@@ -4,7 +4,9 @@ if whose two branches are written identically
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-if-same-branches`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `if c then A else B` where `A` and `B` are the same bytes decides
 nothing: either the condition is unnecessary or — more often — one

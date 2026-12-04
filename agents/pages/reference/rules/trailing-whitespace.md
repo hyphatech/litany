@@ -4,7 +4,9 @@ trailing spaces or tabs at end of line
 
 <!-- Written by docs/catalog.ts from `litany explain trailing-whitespace`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: always · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | every finding | 1.0 |
 
 Trailing whitespace is invisible, churns diffs, and survives only
 until the next editor with different settings touches the line.

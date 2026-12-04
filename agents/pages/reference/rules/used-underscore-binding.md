@@ -4,7 +4,9 @@ underscore-prefixed binding is used
 
 <!-- Written by docs/catalog.ts from `litany explain used-underscore-binding`; never edited by hand. -->
 
-**suspicious · warning · nursery · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | none | 1.0 |
 
 A leading underscore declares "this binding is intentionally unused"
 and silences the compiler's unused warnings. Using the binding anyway

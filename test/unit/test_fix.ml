@@ -84,7 +84,9 @@ let constructors =
               Fix.safe_replace Location.none "x" ~title:"t"));
       test "a zero-width location is an insertion point" (fun () ->
           let f = Fix.safe_replace (loc 7 7) "\n" ~title:"t" in
-          is_true (Span.is_empty (List.hd (spans f))));
+          match spans f with
+          | span :: _ -> is_true (Span.is_empty span)
+          | [] -> fail "the fix has no edit");
     ]
 
 let updating =

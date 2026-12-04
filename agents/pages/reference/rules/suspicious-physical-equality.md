@@ -4,7 +4,9 @@ physical comparison with a non-immediate operand
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-physical-equality`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `==` and `!=` compare identity, not contents: on boxed values two
 structurally equal operands may or may not share one allocation, so the

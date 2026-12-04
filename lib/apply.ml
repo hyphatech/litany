@@ -153,7 +153,7 @@ let parses ~path bytes =
   Fun.protect
     ~finally:(fun () -> Warnings.restore warnings)
     (fun () ->
-      let (_ : Warnings.alert option) = Warnings.parse_options false "-a" in
+      ignore (Warnings.parse_options false "-a" : Warnings.alert option);
       match
         if Filename.check_suffix path ".mli" then
           ignore (Parse.interface lexbuf : Parsetree.signature)

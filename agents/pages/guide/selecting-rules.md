@@ -1,67 +1,96 @@
 # Selecting rules
 
-Groups, stability, fix promises and the project rules.
+Choose which rules run.
 
-`litany rules` lists every rule with its group, stability, fix promise and
-default state; [the rules](../reference/rules.md) are the same list, here.
-Choose what runs with `--select` and `--ignore`, or in
-[the `litany` file](configuration.md).
+By default litany runs the rules that find bugs. You turn on everything else.
+[The rules](../reference/rules.md) lists them all.
+
+## Turn rules on and off
+
+In [the `litany` file](configuration.md):
+
+```lisp
+(lint
+ (select default)
+ (extend trailing-whitespace)
+ (ignore needless-list-length))
+```
+
+- `select` sets the starting set.
+- `extend` adds to it.
+- `ignore` removes from it.
+
+For one run, `--select` and `--ignore` replace the file's lists:
+
+```console
+$ litany check --select all --ignore style
+```
+
+Each takes rule names, group names, or one of these sets:
+
+| Set | Runs |
+| --- | --- |
+| `default` | the stable `correctness`, `suspicious` and `perf` rules |
+| `all` | every stable rule except `restriction` rules |
+| `nursery` | the experimental rules |
+
+A group name means its stable rules. A rule named exactly wins over its group,
+and a group wins over `default` or `all`. When two entries tie, `ignore` wins.
+So `(select perf) (ignore needless-list-length)` runs every other `perf` rule.
 
 ## Groups
 
-| Group | Detects | Severity | Default |
+| Group | Finds | Reported as | On by default |
 | --- | --- | --- | --- |
-| `correctness` | code that is wrong | error | on |
-| `suspicious` | code that is probably not what you meant | warning | on |
-| `perf` | needless work | warning | on |
-| `style` | a clearer spelling exists | warning | off |
-| `pedantic` | opt-in strictness | warning | off |
-| `restriction` | legitimate code your project chooses to refuse | warning | off, and outside `all` |
+| `correctness` | code that is wrong | error | yes |
+| `suspicious` | code that probably doesn't do what you meant | warning | yes |
+| `perf` | needless work | warning | yes |
+| `style` | code with a clearer way to write it | warning | no |
+| `pedantic` | stricter checks some projects want | warning | no |
+| `restriction` | valid code your project chooses to forbid | warning | no |
 
-`restriction` rules flag code that is fine in general -- partiality,
-`Obj.magic`, printing -- and some contradict each other, so adopt each by its
-exact name.
+`restriction` rules forbid things that are fine in general, such as printing or
+`Obj.magic`. Some contradict each other, so `all` leaves them out. Turn each one
+on by name.
 
-## Stability
+## Experimental rules
 
-A new rule starts as `nursery`, off under everything but `nursery` or its
-exact name, and becomes `stable` after review, keeping its name and group.
-
-| Selection | Runs |
-| --- | --- |
-| `default` | stable `correctness`, `suspicious` and `perf` |
-| `all` | every stable rule outside `restriction` |
-| `all,restriction,nursery` | every rule |
+A new rule starts experimental, in the `nursery`. Only `nursery` or its own name
+turns it on. Once reviewed it becomes stable and keeps its name and group.
 
 ## Fixes
 
-The `fix` column is a promise its tests enforce: `never`, `sometimes` or
-`always`. Whether a given fix is safe or unsafe is decided per finding; see
-[fixing](fixing.md).
+Each rule says whether `--fix` can repair what it finds: always, sometimes or
+never. Its tests hold it to that. [Fixing](fixing.md) explains which
+fixes are applied.
 
 ## Project rules
 
-`unused-export` and `dead-code` look across modules. `unused-export` reports an
-exported value no other unit references; `dead-code` reports every exported
-value unreachable from a root. Both are `nursery`:
+Two rules read the whole project rather than one module. `unused-export` reports
+an exported value no other module uses. `dead-code` reports an exported value
+nothing reaches from a root. Both are experimental:
 
 ```console
 $ litany check --select unused-export,dead-code
 ```
 
-The roots are the exports of public libraries, unless
-[`closed-world`](configuration.md#closed-world) is set; the top level
-of executables and tests; and anything you mark with a reason:
+The roots are:
+
+- the exports of public libraries, unless
+  [`closed-world`](configuration.md#closed-world) is set
+- the top level of executables and tests
+- any value you mark with a reason:
 
 ```ocaml
 val migrate : (string * int) list -> (string * int) list
 [@@litany.root "run by the ops console"]
 ```
 
-Their claim needs the whole project, so one skipped unit withholds their
-reports for the run. `--explain-withheld` says which unit blocked which rule.
+Both need every module checked. If litany skips one, for example because its
+build is out of date, they report nothing for that run. `--explain-withheld`
+says which module stopped which rule.
 
 ## Renamed rules
 
-A renamed rule keeps its old name as an alias, in selection, configuration and
-attributes, with a warning naming the new one.
+A renamed rule still answers to its old name in selections, the `litany` file
+and attributes, with a warning naming the new one.

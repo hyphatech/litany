@@ -4,7 +4,9 @@ list converted to a sequence and immediately back
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-list-roundtrip`; never edited by hand. -->
 
-**perf · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [perf](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `List.of_seq (List.to_seq xs)` walks the list twice and allocates a
 fresh copy just to end where it started.

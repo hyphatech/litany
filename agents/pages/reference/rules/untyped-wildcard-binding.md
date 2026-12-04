@@ -4,7 +4,9 @@ let _ discards a value without naming its type
 
 <!-- Written by docs/catalog.ts from `litany explain untyped-wildcard-binding`; never edited by hand. -->
 
-**restriction · warning · nursery · since 1.1 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [restriction](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | none | 1.1 |
 
 `let _ = e` throws a value away; naming its type keeps the throw
 honest, so the day `e` returns a partial application, a promise or a

@@ -4,7 +4,9 @@ List.length compared with 0 or 1 to test emptiness
 
 <!-- Written by docs/catalog.ts from `litany explain needless-list-length`; never edited by hand. -->
 
-**perf · warning · stable · since 1.0 · fix: sometimes · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [perf](../../guide/selecting-rules.md#groups) | on | stable | some findings | 1.0 |
 
 Comparing `List.length` with a constant zero or one to ask "is this
 list empty?" walks the whole list to answer a constant-time question.

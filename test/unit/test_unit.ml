@@ -679,7 +679,7 @@ let uses_tests =
             List.map (fun (l : Location.t) -> l.loc_start.pos_cnum) locs
           in
           is_true ~msg:"traversal order is source order here"
-            (List.sort compare offsets = offsets));
+            (List.equal Int.equal (List.sort Int.compare offsets) offsets));
       test "a qualified use through a module path joins by uid" (fun () ->
           let u = require_load (Entry.v ~source:uses_source ~cmt:uses_cmt ()) in
           equal int 2 (List.length (Unit.uses u (bound_uid u "hidden"))));

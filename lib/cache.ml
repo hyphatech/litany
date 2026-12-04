@@ -187,7 +187,8 @@ let dir t = Filename.concat t.root t.digest
 let ensure_marker t =
   let marker = Filename.concat (dir t) marker_name in
   if not (Sys.file_exists marker) then
-    ignore (write_atomic ~dir:(dir t) ~name:marker_name (t.workspace ^ "\n"))
+    ignore
+      (write_atomic ~dir:(dir t) ~name:marker_name (t.workspace ^ "\n") : bool)
 
 (* {1 Storing and loading} *)
 
@@ -197,7 +198,7 @@ let store t ~now key payload =
   ensure_marker t;
   let hex = Key.to_hex key in
   if write_atomic ~dir ~name:hex (encode_entry key payload) then
-    ignore (write_atomic ~dir ~name:(hex ^ ".stamp") (stamp_bytes now))
+    ignore (write_atomic ~dir ~name:(hex ^ ".stamp") (stamp_bytes now) : bool)
 
 let load t key =
   match read_file (Filename.concat (dir t) (Key.to_hex key)) with
@@ -219,7 +220,8 @@ let stamp_read t ~now read =
     (fun key ->
       let hex = Key.to_hex key in
       if Sys.file_exists (Filename.concat dir hex) then
-        ignore (write_atomic ~dir ~name:(hex ^ ".stamp") (stamp_bytes now)))
+        ignore
+          (write_atomic ~dir ~name:(hex ^ ".stamp") (stamp_bytes now) : bool))
     read
 
 (* Evict entries unread for [max_age]; re-stamp entries whose stamp is
@@ -241,7 +243,9 @@ let sweep_entries t ~now =
               incr evicted
             end
         | None ->
-            ignore (write_atomic ~dir ~name:(name ^ ".stamp") (stamp_bytes now))
+            ignore
+              (write_atomic ~dir ~name:(name ^ ".stamp") (stamp_bytes now)
+                : bool)
       end
       else if
         Filename.check_suffix name ".stamp"

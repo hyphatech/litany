@@ -4,7 +4,9 @@ failwith referenced in library code
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-failwith-in-library`; never edited by hand. -->
 
-**restriction · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [restriction](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 `Failure` is anonymous — the one exception no caller can match
 meaningfully — and `failwith` in a library manufactures it at the API

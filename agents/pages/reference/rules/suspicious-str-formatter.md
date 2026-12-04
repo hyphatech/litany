@@ -4,7 +4,9 @@ reference to the process-global Format.str_formatter
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-str-formatter`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `Format.str_formatter` is one process-global buffer formatter. Two
 interleaved users corrupt each other's output — in a multi-fiber or

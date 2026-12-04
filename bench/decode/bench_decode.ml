@@ -26,11 +26,13 @@ module Stats = struct
     | 0 -> 0.
     | n ->
         let rank = int_of_float (ceil (p /. 100. *. float_of_int n)) in
-        xs.(max 0 (min (n - 1) (rank - 1)))
+        xs.(Int.max 0 (Int.min (n - 1) (rank - 1)))
 
   let median xs =
-    let sorted = List.sort compare xs in
-    List.nth sorted (List.length sorted / 2)
+    let sorted = List.sort Float.compare xs in
+    match List.nth_opt sorted (List.length sorted / 2) with
+    | Some x -> x
+    | None -> invalid_arg "median: no samples"
 end
 
 type rep = {
@@ -130,7 +132,7 @@ let measure_corpus ~cmt_root ~source_root () =
   let wall_s = Unix.gettimeofday () -. t_start in
   let sorted xs =
     let a = Array.of_list xs in
-    Array.sort compare a;
+    Array.sort Float.compare a;
     a
   in
   {
@@ -138,7 +140,9 @@ let measure_corpus ~cmt_root ~source_root () =
     direct = !direct;
     derived = !derived;
     skips =
-      List.sort compare (Hashtbl.fold (fun k v acc -> (k, v) :: acc) skips []);
+      List.sort
+        (fun (a, _) (b, _) -> String.compare a b)
+        (Hashtbl.fold (fun k v acc -> (k, v) :: acc) skips []);
     roster_s;
     wall_s;
     decoded_files = !decoded_files;
@@ -209,7 +213,7 @@ let measure_raw ~cmt_root () =
          sample, not a failure"])
     entries;
   let sorted = Array.of_list !ms in
-  Array.sort compare sorted;
+  Array.sort Float.compare sorted;
   Printf.printf
     "raw decode: %d files, %.1f MB in %.2f s -> %.1f MB/s (p50 %.3f ms, p90 \
      %.3f ms)\n"
@@ -239,7 +243,7 @@ let () =
         prerr_endline ("bench_decode: unknown argument " ^ arg);
         exit 2
   in
-  parse (List.tl (Array.to_list Sys.argv));
+  parse (match Array.to_list Sys.argv with [] -> [] | _ :: args -> args);
   match !corpus with
   | None ->
       prerr_endline

@@ -4,7 +4,9 @@ else-if condition that duplicates the previous arm's
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-duplicate-condition`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `if c then … else if c then e2 …` evaluates the second `c` with
 nothing between the two evaluations except the first `c` itself: when

@@ -12,6 +12,9 @@
    create. *)
 
 open Windtrap
+
+exception Boom of string
+
 module Engine = Litany.Engine
 module Rule = Litany.Rule
 module Finding = Litany.Finding
@@ -151,10 +154,12 @@ let json_tests =
           (* The exit-3 law's machine channel: a
              consumer that never parses the text page still sees which rule
              failed where, and the trailer's exit says the code hardened. *)
-          let boom = Rule.expr (meta "boom") (fun _ _ -> failwith "kaboom") in
+          let boom =
+            Rule.expr (meta "boom") (fun _ _ -> raise (Boom "kaboom"))
+          in
           equal string
             ("{\"summary\":{\"schema\":1,\"rules_selected\":1,\"findings\":0,\"fixable\":0,\"units\":1,\"linted\":1,\"facts_only\":0,\"suppressed\":0,\"skipped\":[],"
-           ^ "\"failures\":[{\"rule\":\"boom\",\"path\":\"fixtures/engine/plain/emit_a.ml\",\"message\":\"Failure(\\\"kaboom\\\")\"}],"
+           ^ "\"failures\":[{\"rule\":\"boom\",\"path\":\"fixtures/engine/plain/emit_a.ml\",\"message\":\"Dune__exe__Test_formats.Boom(\\\"kaboom\\\")\"}],"
            ^ "\"degraded\":[],\"notes\":[],\"dropped\":0,\"roster\":[],\"exit\":3}}\n"
             )
             (json (report ~rules:[ boom ] [ entry_a () ])));

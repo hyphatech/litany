@@ -87,8 +87,8 @@ let merged_decls decls =
 let unreachable ~decls ~edges =
   let decls = merged_decls decls in
   let count = Uid_map.cardinal decls in
-  let index_of_uid = Hashtbl.create (max 16 count) in
-  let decl_array = Array.make (max 1 count) None in
+  let index_of_uid = Hashtbl.create (Int.max 16 count) in
+  let decl_array = Array.make (Int.max 1 count) None in
   let next = ref 0 in
   Uid_map.iter
     (fun uid decl ->
@@ -96,7 +96,7 @@ let unreachable ~decls ~edges =
       decl_array.(!next) <- Some decl;
       incr next)
     decls;
-  let successors = Array.make (max 1 count) [] in
+  let successors = Array.make (Int.max 1 count) [] in
   List.iter
     (fun edge ->
       match
@@ -106,7 +106,7 @@ let unreachable ~decls ~edges =
       | Some user, Some used -> successors.(user) <- used :: successors.(user)
       | (None | Some _), (None | Some _) -> ())
     edges;
-  let reached = Array.make (max 1 count) false in
+  let reached = Array.make (Int.max 1 count) false in
   let stack = Stack.create () in
   Array.iteri
     (fun index decl ->

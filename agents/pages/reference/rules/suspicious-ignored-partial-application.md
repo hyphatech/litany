@@ -4,7 +4,9 @@ ignore of a value that is still a function
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-ignored-partial-application`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: never · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | none | 1.0 |
 
 `ignore e` where `e` is still a function discards a closure — a
 partial application whose remaining arguments, and therefore whose

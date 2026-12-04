@@ -4,7 +4,9 @@ boolean operator with a constant operand
 
 <!-- Written by docs/catalog.ts from `litany explain redundant-boolean-operator`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 A `&&` or `||` with a literal `true` or `false` operand computes
 nothing the other operand does not already say: `x && true` is `x`,

@@ -24,13 +24,13 @@ let shadow_cmt_path = "fixtures/.fix_hop.objs/byte/fix_hop__Fix_shadow.cmt"
 let name s =
   match Name.of_string s with
   | Ok n -> n
-  | Error _ -> failwith ("malformed canonical name " ^ s)
+  | Error _ -> failf "malformed canonical name %s" s
 
 let structure_of path =
   let infos = Cmt_format.read_cmt path in
   match infos.Cmt_format.cmt_annots with
   | Cmt_format.Implementation str -> str
-  | _ -> failwith "fixture cmt is not an implementation"
+  | _ -> fail "fixture cmt is not an implementation"
 
 let structure () = structure_of cmt_path
 
@@ -58,7 +58,7 @@ let type_head str key =
   iter.structure iter str;
   match !found with
   | Some head -> head
-  | None -> failwith ("no constructor-typed use site for " ^ key)
+  | None -> failf "no constructor-typed use site for %s" key
 
 let scope local =
   let resolver = Resolver.create ~cmi_dirs:[ Config.standard_library ] in

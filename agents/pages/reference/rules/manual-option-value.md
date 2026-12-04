@@ -4,7 +4,9 @@ two-case match extracting an option's value over a trivial default
 
 <!-- Written by docs/catalog.ts from `litany explain manual-option-value`; never edited by hand. -->
 
-**style · warning · stable · since 1.0 · fix: sometimes · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | some findings | 1.0 |
 
 `match o with Some x -> x | None -> D` is `Option.value o
 ~default:D` — but only when `D` is guaranteed cheap and effect-free:

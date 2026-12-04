@@ -4,7 +4,9 @@ file does not end with a newline
 
 <!-- Written by docs/catalog.ts from `litany explain missing-final-newline`; never edited by hand. -->
 
-**style · warning · nursery · since 1.0 · fix: always · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [style](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | experimental | every finding | 1.0 |
 
 A file whose last line has no terminating LF confuses line-oriented
 tools — `cat` runs files together, `wc -l` miscounts, diffs grow the

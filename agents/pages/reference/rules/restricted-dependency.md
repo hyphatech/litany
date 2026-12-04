@@ -4,7 +4,9 @@ reference to a dependency forbidden by workspace policy
 
 <!-- Written by docs/catalog.ts from `litany explain restricted-dependency`; never edited by hand. -->
 
-**restriction · warning · stable · since 1.0 · fix: never · off by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [restriction](../../guide/selecting-rules.md#groups) | [off](../../guide/selecting-rules.md#turn-rules-on-and-off) | stable | none | 1.0 |
 
 A dependency the workspace has moved off — `Str` for `Re`, a bare
 stdlib helper for the house wrapper — stays reachable forever, and the

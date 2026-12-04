@@ -4,7 +4,9 @@ let rec group that never recurses
 
 <!-- Written by docs/catalog.ts from `litany explain suspicious-rec-without-recursion`; never edited by hand. -->
 
-**suspicious · warning · stable · since 1.0 · fix: sometimes · on by default**
+| Group | Default | Stability | Fix | Since |
+|---|---|---|---|---|
+| [suspicious](../../guide/selecting-rules.md#groups) | on | stable | some findings | 1.0 |
 
 A `let rec` whose bindings never reference the group is wearing a
 costume: the reader budgets for recursion that never happens, and the

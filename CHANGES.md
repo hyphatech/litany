@@ -1,4 +1,4 @@
-## Unreleased
+## 1.6.0 (2026-12-07)
 
 - A module is paired with its source through dune's object directory --
   `.NAME.objs`, `.NAME.eobjs`, or a `melange.emit`'s `.NAME.mobjs` -- and

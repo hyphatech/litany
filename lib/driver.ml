@@ -1359,6 +1359,9 @@ let skip_remedy = function
       "re-run with the build step so derived sources carry its evidence"
   | Unit.Skip.Partial_or_packed ->
       "point litany at the unpacked implementation units"
+  | Unit.Skip.Mispaired _ ->
+      "rebuild, then re-run; one that stays is a layout litany does not pair, \
+       worth reporting"
 
 (* The skip kinds present, in slug rank order, each with its count and
    remedy: "stale 2 (rebuild, then re-run); unreadable 1 (...)". *)

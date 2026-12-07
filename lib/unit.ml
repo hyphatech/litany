@@ -28,6 +28,7 @@ module Skip = struct
     | Unreadable of string
     | Partial_or_packed
     | Modified_during_run
+    | Mispaired of { compiled : string }
 
   (* One exhaustive match is the whole slug table: a new skip arm fails to
      compile here instead of silently vanishing from the machine
@@ -42,6 +43,7 @@ module Skip = struct
     | Unreadable _ -> (5, "unreadable")
     | Partial_or_packed -> (6, "partial-or-packed")
     | Modified_during_run -> (7, "modified-during-run")
+    | Mispaired _ -> (8, "mispaired")
 
   let slug sk = snd (rank_slug sk)
   let rank sk = fst (rank_slug sk)
@@ -95,6 +97,10 @@ module Skip = struct
         "partial or packed artifact — no whole implementation to lint"
     | Modified_during_run ->
         "modified during run — the source changed after it was admitted"
+    | Mispaired { compiled } ->
+        Printf.sprintf
+          "mispaired — the compiler read %s, not this file of the same name"
+          compiled
 
   let pp ppf sk = Format.pp_print_string ppf (message sk)
 end
@@ -184,6 +190,16 @@ let args_have flag args = Array.exists (String.equal flag) args
    was a derived file the entry does not name ([*.pp.ml], [*.ml-gen],
    menhir outputs): such a unit has no Derived anchor either, and "the
    source changed" would be false — the compiler never read it. *)
+(* Whether the recorded source and the supplied one name one file, as
+   strings: one ends the other at a separator, since the recorded name is
+   relative to a build directory the supplied path may sit under, and a
+   prefix map may have put a fictitious root before it. *)
+let same_place recorded path =
+  let ends_with whole part =
+    String.equal whole part || String.ends_with ~suffix:("/" ^ part) whole
+  in
+  ends_with recorded path || ends_with path recorded
+
 let join_witness ~build_current ~recorded ~recorded_source ~path ~contents
     ~pp_arg entry =
   match (Roster.Entry.preprocessed_source entry, pp_arg) with
@@ -191,18 +207,17 @@ let join_witness ~build_current ~recorded ~recorded_source ~path ~contents
       match Digest0.admit ~recorded contents with
       | Some source_digest ->
           Ok { Witness.kind = Witness.Direct; anchor = path; source_digest }
-      | None ->
-          let derived_unnamed =
-            match recorded_source with
-            | None -> false
-            | Some recorded_source ->
-                not
-                  (String.equal
-                     (Filename.basename recorded_source)
-                     (Filename.basename path))
-          in
-          if derived_unnamed then Error Skip.Missing_artifact
-          else Error Skip.Stale)
+      | None -> (
+          match recorded_source with
+          | Some recorded_source
+            when not
+                   (String.equal
+                      (Filename.basename recorded_source)
+                      (Filename.basename path)) ->
+              Error Skip.Missing_artifact
+          | Some recorded_source when not (same_place recorded_source path) ->
+              Error (Skip.Mispaired { compiled = recorded_source })
+          | Some _ | None -> Error Skip.Stale))
   | None, true -> Error Skip.Missing_artifact
   | Some pp_path, _ -> (
       match read_file pp_path with

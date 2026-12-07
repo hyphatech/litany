@@ -51,16 +51,6 @@ type rep = {
   reject_ms : float array;  (** sorted, wrong-magic loads only *)
 }
 
-let skip_slug : Litany.Unit.Skip.t -> string = function
-  | Stale -> "stale"
-  | Wrong_magic _ -> "wrong-magic"
-  | Missing_source -> "missing-source"
-  | Missing_artifact -> "missing-artifact"
-  | Derived_needs_build -> "derived-needs-build"
-  | Unreadable _ -> "unreadable"
-  | Partial_or_packed -> "partial-or-packed"
-  | Modified_during_run -> "modified-during-run"
-
 let file_size path =
   match (Unix.stat path).Unix.st_size with
   | size -> size
@@ -105,7 +95,7 @@ let measure_corpus ~cmt_root ~source_root () =
             | Derived -> incr derived);
             true
         | Error sk -> (
-            let slug = skip_slug sk in
+            let slug = Litany.Unit.Skip.slug sk in
             Hashtbl.replace skips slug
               (1 + Option.value (Hashtbl.find_opt skips slug) ~default:0);
             match sk with
@@ -115,7 +105,7 @@ let measure_corpus ~cmt_root ~source_root () =
                 reject_ms := (dt *. 1000.) :: !reject_ms;
                 false
             | Stale | Missing_source | Derived_needs_build | Partial_or_packed
-              ->
+            | Mispaired _ ->
                 true
             | Missing_artifact | Unreadable _ | Modified_during_run -> false)
       in

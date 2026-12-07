@@ -1,3 +1,19 @@
+## Unreleased
+
+- A module is paired with its source through dune's object directory --
+  `.NAME.objs`, `.NAME.eobjs`, or a `melange.emit`'s `.NAME.mobjs` -- and
+  the one mode folder beneath it, so a folder of the project's own named
+  `melange`, `byte` or `native` is linted where its modules were skipped.
+- The alias module dune writes for a Melange library or a `melange.emit`
+  is found where dune writes it, in `.melange_src`, and counted as
+  generated, where it was a `missing-source` skip.
+- A module a rule writes is paired with the file dune compiled, not with a
+  file of the same name elsewhere in the project, which made it a `stale`
+  skip.
+- A module whose compiler read another file of the same name than the one
+  litany paired is the skip `mispaired`, which names the file the compiler
+  read, where it was `stale`.
+
 ## 1.5.0 (2026-12-04)
 
 - `litany explain` says a rule's state in sentences: whether it is on by

@@ -109,16 +109,34 @@ let mode_seg seg =
   String.equal seg "byte" || String.equal seg "native"
   || String.equal seg "melange"
 
-(* Dune object directories are [.lib.objs/byte] tails under the stanza
-   directory; dropping dot-prefixed and mode segments recovers the source
-   directory the artifacts belong to. *)
-let clean_rel_dir =
-  strip_trailing (fun seg ->
-      mode_seg seg || (String.length seg > 0 && seg.[0] = '.'))
+let dot_seg seg = String.length seg > 0 && seg.[0] = '.'
+
+(* Dune writes a stanza's artifacts into its object directory -- [.NAME.objs],
+   [.NAME.eobjs], or a melange.emit's [.NAME.mobjs] -- one mode folder
+   beneath it. Only that one folder is a mode: above the object directory, a
+   folder named [byte] or [melange] is the project's own. [None] where
+   [rel_dir] ends in no mode folder under a dot directory. *)
+let mode_of_rel_dir rel_dir =
+  match List.rev (String.split_on_char '/' rel_dir) with
+  | mode :: objs :: _ when mode_seg mode && dot_seg objs -> Some mode
+  | _ -> None
+
+let compiled_by_melange rel_dir =
+  match mode_of_rel_dir rel_dir with
+  | Some mode -> String.equal mode "melange"
+  | None -> false
 
 (* Keeps the object directory itself: generated namespace sources
    ([dune__exe.ml-gen]) live there, one level above [byte]. *)
-let objs_rel_dir = strip_trailing mode_seg
+let objs_rel_dir rel_dir =
+  match mode_of_rel_dir rel_dir with
+  | Some _ -> Filename.dirname rel_dir
+  | None -> rel_dir
+
+(* The stanza directory the artifacts belong to: the object directory's
+   mode folder, then the dot directories it sits in -- an inline-tests
+   runner's object directory sits inside another. *)
+let clean_rel_dir rel_dir = strip_trailing dot_seg (objs_rel_dir rel_dir)
 
 (* Dune names every stanza's object directory after the stanza:
    [.NAME.objs] for a [(library NAME)], [.NAME.eobjs] for an
@@ -265,8 +283,8 @@ let rec shared_prefix n a b =
    Without a marker the one-segment floor stands, so the guarantee is:
    the artifact's innermost marked project when its tree declares one,
    its top-level subtree of the walked root otherwise. *)
-let pair_source ~exists ~project_boundary ~editable_root ~build_root ~lookup
-    ~rel_dir ~base ~intf_only =
+let pair_source ~exists ~project_boundary ~editable_root ~build_root ~mirrored
+    ~lookup ~rel_dir ~base ~intf_only =
   let clean = clean_rel_dir rel_dir in
   let leaf = String.uncapitalize_ascii (leaf_of base) in
   let ext = if intf_only then ".mli" else ".ml" in
@@ -277,54 +295,72 @@ let pair_source ~exists ~project_boundary ~editable_root ~build_root ~lookup
   if exists editable then editable
   else if (not intf_only) && exists mlx then mlx
   else
-    let nearest =
-      let artifact_dir = segments (editable_root // clean) in
-      let root_len = List.length (segments editable_root) in
-      let score p =
-        shared_prefix 0 artifact_dir (segments (Filename.dirname p))
+    (* What dune compiled at the unit's own place: a module a rule writes
+       exists only in the build tree, and dune writes the alias module it
+       generates beside the sources it copies for a native stanza, into its
+       copies' [.melange_src] for a Melange one, and a melange.emit's into its
+       object directory's. Where the build tree [mirrored] the editable one,
+       as dune's context does, a file there and not in the editable tree is
+       one dune made, so it comes before a namesake found elsewhere; an
+       artifact root given apart from the sources holds a copy of every
+       source, so there it is the last resort. *)
+    let built =
+      let generated =
+        if intf_only then []
+        else if compiled_by_melange rel_dir then
+          [
+            build_root // clean // ".melange_src" // (leaf ^ ".ml-gen");
+            build_root // objs_rel_dir rel_dir // ".melange_src"
+            // (base ^ ".ml-gen");
+          ]
+        else
+          [
+            build_root // clean // (leaf ^ ".ml-gen");
+            build_root // objs_rel_dir rel_dir // (base ^ ".ml-gen");
+          ]
       in
-      let floor =
-        let rec deepest_marked dir =
-          if List.length (segments dir) <= root_len then None
-          else if project_boundary dir then Some (List.length (segments dir))
-          else deepest_marked (Filename.dirname dir)
-        in
-        match
-          if String.equal clean "" then None
-          else deepest_marked (editable_root // clean)
-        with
-        | Some marked -> marked
-        | None -> root_len + 1
-      in
-      let best =
-        List.fold_left
-          (fun best p ->
-            let s = score p in
-            match best with
-            | Some (s', _) when s' >= s -> best
-            | _ -> Some (s, p))
-          None
-          (lookup (leaf ^ ext))
-      in
-      match best with
-      | Some (s, p) when s >= floor || String.equal clean "" -> Some p
-      | Some _ | None -> None
+      List.find_opt exists ((build_root // clean // (leaf ^ ext)) :: generated)
     in
-    match nearest with
-    | Some p -> p
-    | None ->
-        let gen_candidates =
-          if intf_only then []
-          else
-            [
-              build_root // clean // (leaf ^ ".ml-gen");
-              build_root // objs_rel_dir rel_dir // (base ^ ".ml-gen");
-            ]
+    match built with
+    | Some p when mirrored -> p
+    | Some _ | None -> (
+        let nearest =
+          let artifact_dir = segments (editable_root // clean) in
+          let root_len = List.length (segments editable_root) in
+          let score p =
+            shared_prefix 0 artifact_dir (segments (Filename.dirname p))
+          in
+          let floor =
+            let rec deepest_marked dir =
+              if List.length (segments dir) <= root_len then None
+              else if project_boundary dir then
+                Some (List.length (segments dir))
+              else deepest_marked (Filename.dirname dir)
+            in
+            match
+              if String.equal clean "" then None
+              else deepest_marked (editable_root // clean)
+            with
+            | Some marked -> marked
+            | None -> root_len + 1
+          in
+          let best =
+            List.fold_left
+              (fun best p ->
+                let s = score p in
+                match best with
+                | Some (s', _) when s' >= s -> best
+                | _ -> Some (s, p))
+              None
+              (lookup (leaf ^ ext))
+          in
+          match best with
+          | Some (s, p) when s >= floor || String.equal clean "" -> Some p
+          | Some _ | None -> None
         in
-        let candidates =
-          (build_root // clean // (leaf ^ ext)) :: gen_candidates
-        in
-        Option.value (List.find_opt exists candidates) ~default:editable
+        match (nearest, built) with
+        | Some p, _ | None, Some p -> p
+        | None, None -> editable)
 
 (* A directory is a project boundary when it holds a project marker —
    [dune-project], [.git] (file or directory: worktrees), or a [*.opam]
@@ -1037,8 +1073,8 @@ module Dune = struct
           in
           let pair intf_only =
             pair_source ~exists ~project_boundary ~editable_root:""
-              ~build_root:context ~lookup ~rel_dir:u.rel_dir ~base:u.base
-              ~intf_only
+              ~build_root:context ~mirrored:true ~lookup ~rel_dir:u.rel_dir
+              ~base:u.base ~intf_only
           in
           let source = pair intf_only in
           (* The unit's companion mli is its impl's sibling, never a
@@ -1065,9 +1101,6 @@ module Dune = struct
             else
               let leaf = String.uncapitalize_ascii (leaf_of u.base) in
               let dir = context // clean_rel_dir u.rel_dir in
-              let compiled_by_melange =
-                List.mem "melange" (String.split_on_char '/' u.rel_dir)
-              in
               (* What the compiler read, most derived first: a
                  preprocessor's output over its input, and an mlx file's
                  OCaml over the .mlx. *)
@@ -1076,7 +1109,7 @@ module Dune = struct
                 :: (dir // (leaf ^ ".mlx.pp.ml"))
                 :: (dir // (leaf ^ ".mlx.ml"))
                 ::
-                (if compiled_by_melange then
+                (if compiled_by_melange u.rel_dir then
                    let copies = dir // ".melange_src" in
                    [
                      copies // (leaf ^ ".pp.ml");
@@ -1209,8 +1242,8 @@ module Walk = struct
             let intf_only = Option.is_none u.cmt in
             let pair intf_only =
               pair_source ~exists:Sys.file_exists ~project_boundary
-                ~editable_root:source_root ~build_root:cmt_root ~lookup
-                ~rel_dir:u.rel_dir ~base:u.base ~intf_only
+                ~editable_root:source_root ~build_root:cmt_root ~mirrored:false
+                ~lookup ~rel_dir:u.rel_dir ~base:u.base ~intf_only
             in
             let source = pair intf_only in
             (* The unit's companion mli is its impl's sibling, never a

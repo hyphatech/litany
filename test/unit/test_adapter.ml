@@ -265,6 +265,102 @@ let dune_tests =
           let r = dune_roster dir in
           equal (option string) None
             (Roster.Entry.preprocessed_source (entry_for r "web/page.ml")));
+      (* Dune's object directory is [.NAME.objs], [.NAME.eobjs] or, for a
+         melange.emit, [.NAME.mobjs], with one mode folder beneath it: a
+         folder of the project's own named for a mode is the project's. *)
+      test "a melange library in a folder named melange is paired there"
+        (fun () ->
+          let dir, write = craft () in
+          write "test/melange/dune" "(library (name printed) (modes melange))\n";
+          write "test/melange/printed.ml" "";
+          write "_build/default/test/melange/.printed.objs/melange/printed.cmt"
+            "";
+          write "_build/default/test/melange/.melange_src/printed.ml" "";
+          let r = dune_roster dir in
+          equal (option string)
+            (Some "_build/default/test/melange/.melange_src/printed.ml")
+            (Roster.Entry.preprocessed_source
+               (entry_for r "test/melange/printed.ml")));
+      test "a melange.emit's modules in a folder named melange are paired there"
+        (fun () ->
+          let dir, write = craft () in
+          write "test/melange/dune"
+            "(melange.emit (target out) (modules printed run))\n";
+          write "test/melange/printed.ml" "";
+          write "test/melange/run.ml" "";
+          write
+            "_build/default/test/melange/.out.mobjs/melange/melange__Printed.cmt"
+            "";
+          write
+            "_build/default/test/melange/.out.mobjs/melange/melange__Run.cmt" "";
+          write "_build/default/test/melange/.melange_src/printed.ml" "";
+          write "_build/default/test/melange/.melange_src/run.ml" "";
+          let r = dune_roster dir in
+          equal (option string)
+            (Some "_build/default/test/melange/.melange_src/printed.ml")
+            (Roster.Entry.preprocessed_source
+               (entry_for r "test/melange/printed.ml"));
+          ignore (entry_for r "test/melange/run.ml" : Roster.Entry.t));
+      test "a native library in a folder named byte is paired there" (fun () ->
+          let dir, write = craft () in
+          write "lib/byte/dune" "(library (name codec))\n";
+          write "lib/byte/reader.ml" "";
+          write "_build/default/lib/byte/.codec.objs/byte/codec__Reader.cmt" "";
+          let r = dune_roster dir in
+          ignore (entry_for r "lib/byte/reader.ml" : Roster.Entry.t));
+      (* Dune writes a Melange stanza's alias module into the folder of its
+         copies, [.melange_src], where a native one is beside its sources. *)
+      test "a melange library's alias module is dune's generated source"
+        (fun () ->
+          let dir, write = craft () in
+          write "heroui/dune" "(library (name ui) (modes melange))\n";
+          write "heroui/button.ml" "";
+          write "_build/default/heroui/.ui.objs/melange/ui.cmt" "";
+          write "_build/default/heroui/.ui.objs/melange/ui__Button.cmt" "";
+          write "_build/default/heroui/.melange_src/ui.ml-gen" "";
+          write "_build/default/heroui/.melange_src/button.ml" "";
+          let r = dune_roster dir in
+          ignore
+            (entry_for r "_build/default/heroui/.melange_src/ui.ml-gen"
+              : Roster.Entry.t));
+      test "a melange library's own-name alias is dune's generated source"
+        (fun () ->
+          let dir, write = craft () in
+          write "date/dune" "(library (name date) (modes melange))\n";
+          write "date/date.ml" "";
+          write "_build/default/date/.date.objs/melange/date__.cmt" "";
+          write "_build/default/date/.melange_src/date__.ml-gen" "";
+          let r = dune_roster dir in
+          ignore
+            (entry_for r "_build/default/date/.melange_src/date__.ml-gen"
+              : Roster.Entry.t));
+      test "a melange.emit's alias module is dune's generated source" (fun () ->
+          let dir, write = craft () in
+          write "test/browser/dune"
+            "(melange.emit (target out) (modules flow_test))\n";
+          write "test/browser/flow_test.ml" "";
+          write "_build/default/test/browser/.out.mobjs/melange/melange.cmt" "";
+          write
+            "_build/default/test/browser/.out.mobjs/.melange_src/melange.ml-gen"
+            "";
+          let r = dune_roster dir in
+          ignore
+            (entry_for r
+               "_build/default/test/browser/.out.mobjs/.melange_src/melange.ml-gen"
+              : Roster.Entry.t));
+      (* A module a rule writes exists only in the build tree, at the place
+         dune compiled it from: a file of the same name elsewhere in the
+         project is another module. *)
+      test "a module a rule writes is not paired with its namesake elsewhere"
+        (fun () ->
+          let dir, write = craft () in
+          write "src/dune" "(library (name codec))\n";
+          write "src/gen/dune" "(executable (name powers))\n";
+          write "src/gen/powers.ml" "";
+          write "_build/default/src/.codec.objs/byte/codec__Powers.cmt" "";
+          write "_build/default/src/powers.ml" "";
+          let r = dune_roster dir in
+          ignore (entry_for r "_build/default/src/powers.ml" : Roster.Entry.t));
       test "cmi dirs are the walked object dirs plus the pkg store" (fun () ->
           let dir, write = craft () in
           write "lib/dune" "(library (name inv))\n";

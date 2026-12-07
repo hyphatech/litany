@@ -112,6 +112,12 @@ module Skip : sig
     | Modified_during_run
         (** The source's digest changed between join and a later re-check (the
             fix loop re-verifies before every write). *)
+    | Mispaired of { compiled : string }
+        (** The compiler read another file of the same name -- [compiled], as it
+            recorded it -- than the entry's source, whose bytes differ: the
+            source was paired with a namesake, or moved since the build.
+            Compared as strings, never resolved: the recorded name and the
+            supplied path name one file when one ends the other. *)
 
   val message : t -> string
   (** [message sk] is the summary phrase for [sk] — the fact, never a remedy:
@@ -177,14 +183,16 @@ val load :
     as strings, never resolved as paths): the compiler then read a derived file
     the entry does not name, so the Derived witness has no anchor and the skip
     is [Skip.Missing_artifact], not a staleness claim about a file the compiler
-    never read. {e Derived} when the compiler read a built pp file
-    ([preprocessed_source] named, or [-pp] in [cmt_args] — the latter without a
-    [preprocessed_source] path is [Skip.Missing_artifact], naming the missing pp
-    file): the pp file's digest must match ([Skip.Stale] otherwise) {e and}
-    [build_current] must hold ([Skip.Derived_needs_build]). The digest algorithm
-    is compiler-version-dependent with no in-record discriminator — MD5 before
-    the 5.5.0 release, BLAKE128 from it — so the comparison accepts a match
-    under either; an accidental 16-byte collision is negligible. Recorded paths
+    never read; and [Skip.Mispaired] where the recorded name is another file of
+    the same name, which neither it nor the supplied path ends. {e Derived} when
+    the compiler read a built pp file ([preprocessed_source] named, or [-pp] in
+    [cmt_args] — the latter without a [preprocessed_source] path is
+    [Skip.Missing_artifact], naming the missing pp file): the pp file's digest
+    must match ([Skip.Stale] otherwise) {e and} [build_current] must hold
+    ([Skip.Derived_needs_build]). The digest algorithm is
+    compiler-version-dependent with no in-record discriminator — MD5 before the
+    5.5.0 release, BLAKE128 from it — so the comparison accepts a match under
+    either; an accidental 16-byte collision is negligible. Recorded paths
     ([cmt_builddir], [cmt_sourcefile]) are never resolved as filesystem paths:
     build-path prefix mapping makes them fictitious in real artifacts, and the
     adapter-supplied paths are the only anchors.

@@ -127,18 +127,36 @@ let direct_tests =
           equal bool true (Unit.kind u = None));
     ]
 
+(* The direct fixture's source, edited, at [rel] under a fresh directory. *)
+let edited rel =
+  let path = Filename.concat (temp_dir ()) rel in
+  let rec mkdir_p d =
+    if not (Sys.file_exists d) then begin
+      mkdir_p (Filename.dirname d);
+      Sys.mkdir d 0o700
+    end
+  in
+  mkdir_p (Filename.dirname path);
+  Out_channel.with_open_bin path (fun oc ->
+      Out_channel.output_string oc (read_file direct_source ^ "\n(* edited *)\n"));
+  path
+
 let skip_tests =
   group "Skips"
     [
       test "an edited source is stale" (fun () ->
-          (* Same basename as the recorded source: only the bytes changed.
-             A differing basename is the derived-without-anchor case below. *)
-          let dir = temp_dir () in
-          let path = Filename.concat dir "wit_direct.ml" in
-          Out_channel.with_open_bin path (fun oc ->
-              Out_channel.output_string oc
-                (read_file direct_source ^ "\n(* edited *)\n"));
+          (* The file the compiler read, at its place: only the bytes
+             changed. A differing basename is the derived-without-anchor case
+             below; another place, the mispaired one. *)
+          let path = edited ("test/unit/" ^ direct_source) in
           equal skip_t Unit.Skip.Stale
+            (require_skip (Entry.v ~source:path ~cmt:direct_cmt ())));
+      test "a namesake in another place is mispaired, naming what was read"
+        (fun () ->
+          let path = edited "elsewhere/wit_direct.ml" in
+          equal skip_t
+            (Unit.Skip.Mispaired
+               { compiled = "test/unit/fixtures/unit/plain/wit_direct.ml" })
             (require_skip (Entry.v ~source:path ~cmt:direct_cmt ())));
       test "a missing source file is missing-source" (fun () ->
           equal skip_t Unit.Skip.Missing_source
@@ -217,6 +235,7 @@ let message_tests =
               Unit.Skip.Unreadable "detail";
               Unit.Skip.Partial_or_packed;
               Unit.Skip.Modified_during_run;
+              Unit.Skip.Mispaired { compiled = "src/powers.ml" };
             ]);
     ]
 
